@@ -167,6 +167,15 @@
   }
 
 
+
+  @media (min-width:761px){
+    .bento{grid-template-columns:repeat(4,1fr);grid-template-rows:270px 170px 250px 220px auto;
+      grid-template-areas:"stage stage stage intro" "stage stage stage specs" "stage stage stage nrm" "head wire proc cta" "more more more more"}
+    .intro h2{font-size:clamp(30px,3vw,44px);line-height:.95}
+    .intro{padding:22px 22px}.intro .readout{display:none}.intro p{font-size:13px;line-height:1.45}
+    .specs{padding:18px 20px}
+  }
+  @media (max-width:760px){.stage{aspect-ratio:auto!important;height:540px}}
 </style>
 <script type="importmap">
 { "imports": {
@@ -192,7 +201,7 @@
   <button id="spinBtn" title="Turntable"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
 </div>
 
-<button id="panelBtn" hidden style="display:none" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+<button id="panelBtn" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 
 <aside class="panel hidden" id="panel">
   <div class="sec">
@@ -216,8 +225,15 @@
     <h3>Light</h3>
     <div class="row"><label>Rotation</label><input id="lRot" type="range" min="-180" max="180" step="1"><output id="lRotO"></output></div>
     <div class="row"><label>Height</label><input id="lHgt" type="range" min="5" max="85" step="1"><output id="lHgtO"></output></div>
-    <div class="row"><label>Exposure</label><input id="expo" type="range" min="0.3" max="2" step="0.01"><output id="expoO"></output></div>
+    <div class="row"><label>Exposure</label><input id="expo" type="range" min="0.1" max="2" step="0.01"><output id="expoO"></output></div>
     <div class="row"><label>Environment</label><input id="envI" type="range" min="0" max="2" step="0.01"><output id="envIO"></output></div>
+        <div class="row"><label>Key light</label><input id="kI" type="range" min="0" max="5" step="0.05"><output id="kIO"></output></div>
+    <div class="row"><label>Fill light</label><input id="fI" type="range" min="0" max="3" step="0.05"><output id="fIO"></output></div>
+    <div class="row"><label>Rim light</label><input id="rI" type="range" min="0" max="5" step="0.05"><output id="rIO"></output></div>
+    <div class="row"><label>Glow</label><input id="gI" type="range" min="0" max="3" step="0.05"><output id="gIO"></output></div>
+    <div class="row"><label>Current values</label></div>
+    <pre id="lightVals" style="margin:0 0 8px;font:11px/1.45 var(--label,monospace);color:var(--ink2,#9aa);white-space:pre-wrap;user-select:all"></pre>
+    <button class="btn" id="copyLights">Copy values</button>
     <div class="row"><label>Ambient occlusion</label><label class="toggle"><input id="aoOn" type="checkbox"><span></span></label></div>
     <div class="row"><label>Ground shadow</label><label class="toggle"><input id="shOn" type="checkbox"><span></span></label></div>
   </div>
@@ -302,7 +318,7 @@ const CONFIG = {
   keyColor: '#ffffff',
   placeholder: 'bust'
 };
-Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Solus_Wing_web.glb", "subtitle": "Solus Wing \u00b7 Real-time", "startMode": "pbr", "lockLighting": true, "clayColor": "#8e969c", "background": "#0b0f14", "rimColor": "#35e0e6", "keyColor": "#eefcff", "gridFloor": true, "placeholder": "robot", "roughness": 0.5, "envIntensity": 0.5, "exposure": 0.6});
+Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Solus_Wing_web.glb", "subtitle": "Solus Wing \u00b7 Real-time", "startMode": "pbr", "tuneLights": true, "keyIntensity": 2.1, "fillIntensity": 0.3, "rimIntensity": 1.6, "glow": 1.0, "clayColor": "#8e969c", "background": "#0b0f14", "rimColor": "#35e0e6", "keyColor": "#eefcff", "gridFloor": true, "placeholder": "robot", "roughness": 0.5, "envIntensity": 0.35, "exposure": 0.45});
 /* URL overrides: ?glb=URL&normal=URL&mode=showcase&clay=%23aaaaaa&bg=%23333333&spin=0 */
 const P = new URLSearchParams(location.search);
 if (P.get('glb')) CONFIG.glbUrl = P.get('glb');
@@ -798,7 +814,18 @@ S.boot = async () => {
   else useModel(CONFIG.placeholder === 'robot' ? makeRobot() : makePlaceholder());
   if (CONFIG.normalMapUrl) texLoader.load(CONFIG.normalMapUrl, t => applyUserNormal(prepNormal(t), '*', true));
   setMode(CONFIG.startMode);
-if (CONFIG.lockLighting) { $('panelBtn')?.remove(); $('panel')?.remove(); }
+if (CONFIG.tuneLights && !S.tuned) { S.tuned = true;
+  const emats = () => { const out = new Set(); for (const m of S.meshes) [].concat(m.userData.origMat || []).forEach(x => x && 'emissiveIntensity' in x && out.add(x)); return out; };
+  for (const x of emats()) x.userData.e0 = x.emissiveIntensity;
+  const vals = () => JSON.stringify({ exposure: +renderer.toneMappingExposure.toFixed(2), envIntensity: +scene.environmentIntensity.toFixed(2), lightRotation: +$('lRot').value, lightHeight: +$('lHgt').value, keyIntensity: key.intensity, fillIntensity: fill.intensity, rimIntensity: rim.intensity, glow: +$('gI').value }, null, 1);
+  const show = () => { $('lightVals').textContent = vals(); };
+  slider('kI', CONFIG.keyIntensity, v => v.toFixed(2), v => { key.intensity = v; show(); });
+  slider('fI', CONFIG.fillIntensity, v => v.toFixed(2), v => { fill.intensity = v; show(); });
+  slider('rI', CONFIG.rimIntensity, v => v.toFixed(2), v => { rim.intensity = v; show(); });
+  slider('gI', CONFIG.glow, v => v.toFixed(2), v => { for (const x of emats()) x.emissiveIntensity = x.userData.e0 * v; show(); });
+  ['lRot','lHgt','expo','envI'].forEach(id => $(id).addEventListener('input', show)); show();
+  $('copyLights').onclick = async () => { try { await navigator.clipboard.writeText(vals()); $('copyLights').textContent = 'Copied'; } catch { $('copyLights').textContent = 'Select the text above'; } setTimeout(() => $('copyLights').textContent = 'Copy values', 1800); };
+}
 };
 </script>
 </body>
