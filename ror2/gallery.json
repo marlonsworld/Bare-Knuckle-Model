@@ -1,0 +1,82 @@
+[
+ {
+  "file": "ror2_01.webp",
+  "who": "Solus Wing",
+  "cap": "In-engine capture",
+  "tag": "wing",
+  "w": 716,
+  "h": 604
+ },
+ {
+  "file": "wu_01.webp",
+  "who": "Worker Unit",
+  "cap": "In-engine capture",
+  "tag": "wu",
+  "w": 620,
+  "h": 598
+ },
+ {
+  "file": "ror2_03.webp",
+  "who": "Solus Wing",
+  "cap": "Texture WIP sheet",
+  "tag": "wing",
+  "w": 1600,
+  "h": 1600
+ },
+ {
+  "file": "wu_02.webp",
+  "who": "Worker Unit",
+  "cap": "Look-dev render",
+  "tag": "wu",
+  "w": 603,
+  "h": 586
+ },
+ {
+  "file": "ror2_05.webp",
+  "who": "Solus Wing",
+  "cap": "Eye detail",
+  "tag": "wing",
+  "w": 930,
+  "h": 825
+ },
+ {
+  "file": "wu_03.webp",
+  "who": "Worker Unit",
+  "cap": "In-game scene",
+  "tag": "wu",
+  "w": 660,
+  "h": 576
+ },
+ {
+  "file": "ror2_07.webp",
+  "who": "Solus Wing",
+  "cap": "Lighting test",
+  "tag": "wing",
+  "w": 924,
+  "h": 526
+ },
+ {
+  "file": "wu_04.webp",
+  "who": "Worker Unit",
+  "cap": "Model WIP sheet",
+  "tag": "wu",
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "file": "ror2_09.webp",
+  "who": "Solus",
+  "cap": "Texture WIP sheet",
+  "tag": "wing",
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "file": "ror2_10.webp",
+  "who": "Solus Wing",
+  "cap": "Front view",
+  "tag": "wing",
+  "w": 724,
+  "h": 661
+ }
+]
