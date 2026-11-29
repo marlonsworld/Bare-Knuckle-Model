@@ -229,7 +229,7 @@
   <figure class="tile pic wire"><img data-snap="wire" alt="Wireframe over clay"><figcaption class="cap">Topology</figcaption></figure>
   <section class="tile proc"><h3>Process</h3><div class="steps"><div>Sculpt</div><div>Retopology</div><div>Bake</div><div>Real-time</div></div></section>
   <section class="tile cta"><h3>Commissions</h3><p>Open for character work.</p><a href="#" target="_top">Get in touch</a></section>
-  <nav class="tile more"><h3>More characters</h3><a class="card here" style="--card-accent:#d9d9d9" href="#" target="_top"><span>Real-time character</span><b>Bare Knuckle Fighter</b></a><a class="card" style="--card-accent:#ff6a3d" href="#" target="_top"><span>Risk of Rain 2 · Boss</span><b>Boss 01</b></a><a class="card" style="--card-accent:#36d6ff" href="#" target="_top"><span>Risk of Rain 2 · Boss</span><b>Boss 02</b></a></nav>
+  <nav class="tile more"><h3>More characters</h3><div class="card here" style="--card-accent:#d9d9d9"><span>Viewing now</span><b>Bare Knuckle Fighter</b></div><div class="card" style="--card-accent:#35e0e6"><span>Risk of Rain 2 · Boss · on this page</span><b>Solus Wing</b></div><div class="card" style="--card-accent:#c9f03c"><span>Risk of Rain 2 · Boss · on this page</span><b>Solus Amalgamator</b></div></nav>
 </main>
 <script type="module">
 import * as THREE from 'three';
@@ -466,7 +466,7 @@ function useModel(root, clips = []) {
 function frame() {
   const r = S.radius, vf = camera.fov * Math.PI / 180, sz = S.size || new THREE.Vector3(r * 2, r * 2, r * 2);
   const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-  const dist = Math.max((sz.y * 0.5 * 1.24) / Math.tan(vf / 2), (Math.max(sz.x, sz.z) * 0.5 * 1.25) / Math.tan(hf / 2)) + Math.max(sz.x, sz.z) * 0.5;
+  const dist = Math.max((sz.y * 0.5 * 1.24) / Math.tan(vf / 2), (Math.max(sz.x, sz.z) * 0.5 * 1.15) / Math.tan(hf / 2)) + Math.max(sz.x, sz.z) * 0.3;
   const dir = new THREE.Vector3(0.35, 0.18, 1).normalize();
   camera.position.copy(S.center).addScaledVector(dir, dist);
   camera.near = dist / 100; camera.far = dist * 20; camera.updateProjectionMatrix();
@@ -627,7 +627,7 @@ function snapshots() {
   const cam = new THREE.PerspectiveCamera(28, W / H, camera.near, camera.far);
   const box = new THREE.Box3().setFromObject(S.root), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
   const keep = { mode: S.mode, wire: S.wire };
-  const SHOTS = { face: ['clay', false, 0.78, 1.0, 0.35], normals: ['normals', false, 0.45, 0.97, -0.25], wire: ['clay', true, 0.3, 0.78, 0.55], full: ['clay', false, 0, 1, 0.4] };
+  const SHOTS = { face: ['clay', false, 0.78, 1.0, 0.35], normals: ['normals', false, 0.45, 0.97, -0.25], wire: ['clay', true, 0.3, 0.78, 0.55], full: ['clay', false, 0, 1, 0.4], hero: ['clay', false, 0, 1, -0.75], nfull: ['normals', false, 0.1, 1, 0.55], wcore: ['clay', true, 0.25, 0.85, -0.3] };
   for (const img of imgs) {
     const [mode, wire, a, b, side] = SHOTS[img.dataset.snap] || SHOTS.full;
     const cy = box.min.y + size.y * (a + b) / 2, h = Math.max(size.y * (b - a), Math.max(size.x, size.z) * 0.6);
@@ -752,7 +752,9 @@ function resize() {
 new ResizeObserver(resize).observe(host); resize();
 
 const clock = new THREE.Clock();
+S.visible = true; new IntersectionObserver(e => { S.visible = e[0].isIntersecting; if (S.visible && !S.started) { S.started = true; S.boot && S.boot(); } }, { rootMargin: '300px' }).observe(host);
 renderer.setAnimationLoop(() => {
+  if (!S.visible || document.hidden) return;
   const dt = clock.getDelta();
   if (S.mixer) S.mixer.update(dt);
   controls.update();
@@ -760,12 +762,12 @@ renderer.setAnimationLoop(() => {
 });
 
 /* ---------- start ---------- */
-(async () => {
+S.boot = async () => {
   if (CONFIG.glbUrl) await loadGLB(CONFIG.glbUrl, CONFIG.glbUrl.split('/').pop().split('?')[0]);
   else useModel(CONFIG.placeholder === 'robot' ? makeRobot() : makePlaceholder());
   if (CONFIG.normalMapUrl) texLoader.load(CONFIG.normalMapUrl, t => applyUserNormal(prepNormal(t), '*', true));
   setMode(CONFIG.startMode);
-})();
+};
 </script>
 </body>
 </html>
