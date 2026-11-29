@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bare Knuckle Fighter · Character Art</title>
+
+<style>
+
+  :root{--accent:#d9d9d9;--page:#1b1b1d;--tile:#252527;--tile2:#2b2b2d;--line:rgba(255,255,255,.07);--ink:#ececec;--ink2:#a4a4a8;--ink3:#6f6f74;
+    --accent:#d9d9d9;--step:#59595e;--cta:#d9d9d9;--cta-ink:#1b1b1d;--r:20px;--pill:999px;
+    --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--display:var(--body);--label:var(--body);--num:var(--body);
+    --h-weight:600;--h-size:34px;--h-track:-.01em;--h-case:none}
+
+
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{background:var(--page);color:var(--ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+  .bento{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:12px;
+    grid-template-columns:1.32fr 1fr 1fr;grid-template-rows:200px 270px 270px 210px auto;
+    grid-template-areas:"stage intro intro" "stage head specs" "stage head nrm" "wire proc cta" "more more more"}
+  .tile{position:relative;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);overflow:hidden}
+  .stage{grid-area:stage;container:stage/inline-size}
+  .intro{grid-area:intro;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+  .intro h2{font:var(--h-weight) var(--h-size)/1.02 var(--display);letter-spacing:var(--h-track);text-transform:var(--h-case)}
+  .intro p{color:var(--ink2);max-width:54ch;font-size:14.5px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tags span{font:500 11.5px/1 var(--label);color:var(--ink2);border:1px solid var(--line);border-radius:var(--pill);padding:6px 10px;background:rgba(255,255,255,.03)}
+  .pic{background:var(--tile2)}
+  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s}
+  .pic.ready img{opacity:1}
+  .cap{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--label);letter-spacing:.06em;color:var(--ink);
+    background:rgba(10,10,12,.6);backdrop-filter:blur(6px);padding:6px 9px;border-radius:var(--pill);z-index:2}
+  .head{grid-area:head}.nrm{grid-area:nrm}.wire{grid-area:wire}
+  .specs{grid-area:specs;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-content:center}
+  .specs b{display:block;font:600 26px/1.1 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .specs small{color:var(--ink3);font:500 11.5px/1.3 var(--label)}
+  .proc{grid-area:proc;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+  .proc h3,.cta h3,.more h3{font:500 12px/1 var(--label);color:var(--ink3);letter-spacing:.06em}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .steps div{border-top:2px solid var(--step);padding-top:8px;font-size:12.5px;color:var(--ink2)}
+  .steps div:last-child{border-color:var(--accent);color:var(--ink)}
+  .cta{grid-area:cta;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cta);color:var(--cta-ink);border:0}
+  .cta h3{color:var(--cta-ink);opacity:.7}
+  .cta p{font:600 22px/1.15 var(--display)}
+  .cta a{align-self:flex-start;color:var(--cta-ink);text-decoration:none;font-weight:600;font-size:13.5px;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+  .more{grid-area:more;padding:18px;display:grid;grid-template-columns:repeat(var(--more-n),1fr);gap:12px;align-items:stretch}
+  .more h3{grid-column:1/-1}
+  .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:128px;padding:16px;border-radius:calc(var(--r) - 6px);
+    background:var(--tile2);border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--card-accent);transform:translateY(-2px)}
+  .card:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,var(--card-accent),transparent 60%);opacity:.22}
+  .card b{position:relative;font:600 17px/1.15 var(--display)}
+  .card span{position:relative;font:500 11.5px/1.3 var(--label);color:var(--ink2)}
+  .card.here{outline:1.5px solid var(--card-accent);outline-offset:-1.5px}
+  @media (max-width:760px){
+    .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;
+      grid-template-areas:"stage stage" "intro intro" "head nrm" "specs specs" "wire wire" "proc proc" "cta cta" "more more"}
+    .stage{aspect-ratio:4/5}.intro{gap:16px}.intro h2{font-size:calc(var(--h-size) * .8)}
+    .head,.nrm{aspect-ratio:3/4}.specs{grid-template-columns:repeat(4,1fr);padding:18px 14px;gap:8px}.specs b{font-size:17px}.specs small{font-size:10.5px}
+    .wire{aspect-ratio:16/10}.proc{min-height:120px}.cta{min-height:170px}.more{grid-template-columns:1fr}
+  }
+
+:root{
+    --bg:#2b2b2d; --panel:rgba(32,32,34,.86); --line:rgba(255,255,255,.08);
+    --t1:#e8e8e8; --t2:#a3a3a6; --t3:#6e6e72; --acc:#d9d9d9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /*viewer*/ .stage{background:var(--bg);color:var(--t1);overflow:hidden;
+    font:13px/1.4 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  #view{position:absolute;inset:0}
+  #view canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.38) 100%)}
+  /* title */
+  .brand{position:absolute;left:24px;top:22px;pointer-events:none;user-select:none}
+  .brand h1{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--t1)}
+  .brand p{margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--t2)}
+  /* bottom bar */
+  .bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}
+  .bar button{border:0;background:transparent;color:var(--t2);font:inherit;font-size:12px;letter-spacing:.04em;
+    padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .bar button:hover{color:var(--t1)}
+  .bar button.on{background:rgba(255,255,255,.12);color:var(--t1)}
+  .bar .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+  .bar svg{width:15px;height:15px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6}
+  /* side panel */
+  .panel{position:absolute;right:16px;top:16px;bottom:76px;width:268px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;backdrop-filter:blur(10px);overflow-y:auto;scrollbar-width:thin;transition:transform .25s,opacity .25s}
+  .panel.hidden{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+  .sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .sec:last-child{border-bottom:0}
+  .sec h3{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+  .row label{color:var(--t2);font-size:12px;white-space:nowrap}
+  .row output{color:var(--t3);font-size:11px;min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:2px;background:rgba(255,255,255,.14);border-radius:2px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--acc);cursor:pointer;border:0}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--acc);cursor:pointer;border:0}
+  .sw{display:flex;gap:8px;flex-wrap:wrap}
+  .sw button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.18);cursor:pointer;padding:0;outline-offset:2px}
+  .sw button.on{outline:1.5px solid var(--t1)}
+  .sw input[type=color]{width:24px;height:24px;border:1px solid rgba(255,255,255,.18);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+  .sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}.sw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+  .btn{display:block;width:100%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--t1);font:inherit;font-size:12px;
+    padding:8px 10px;border-radius:8px;cursor:pointer;text-align:center;margin-top:8px}
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .toggle{position:relative;width:30px;height:17px;flex:none}
+  .toggle input{opacity:0;width:0;height:0}
+  .toggle span{position:absolute;inset:0;background:rgba(255,255,255,.14);border-radius:999px;cursor:pointer;transition:.2s}
+  .toggle span:before{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#8a8a8d;transition:.2s}
+  .toggle input:checked+span{background:rgba(255,255,255,.32)}
+  .toggle input:checked+span:before{transform:translateX(13px);background:#eee}
+  select{flex:1;min-width:0;background:rgba(255,255,255,.06);color:var(--t1);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12px;padding:5px 6px}
+  select option{background:#2a2a2c}
+  .msg{font-size:11px;color:var(--t3);margin-top:8px;min-height:14px;word-break:break-word}
+  .stats{position:absolute;left:24px;bottom:26px;font-size:10.5px;letter-spacing:.08em;color:var(--t3);pointer-events:none;font-variant-numeric:tabular-nums}
+  .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 26px;border:1px dashed rgba(255,255,255,.35);
+    border-radius:12px;background:rgba(20,20,22,.7);color:var(--t1);font-size:13px;letter-spacing:.06em;display:none;pointer-events:none}
+  .drag .hint{display:block}
+  .loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);display:none}
+  .loading.on{display:block}
+  #panelBtn{position:absolute;right:16px;bottom:20px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+    color:var(--t2);cursor:pointer;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center}
+  #panelBtn:hover{color:var(--t1)}
+  #panelBtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .showcase .studio-only{display:none!important}
+  
+  .stage .brand{left:20px;top:18px}
+  .stage .panel{top:12px;right:12px;bottom:64px;width:250px}
+  .stage .bar{bottom:14px}.stage #panelBtn{bottom:14px;right:12px}
+  .stage .stats{left:20px;bottom:24px}
+  @container stage (max-width:520px){
+    .stage .bar{left:12px;transform:none}.stage .bar button{padding:7px 9px}.stage .stats{display:none}
+    .stage .panel{left:10px;right:10px;width:auto;top:auto;bottom:62px;max-height:60%}
+  }
+
+
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<main class="bento" style="--more-n:3">
+  <section class="stage tile">
+<div id="view"></div>
+<div class="vignette"></div>
+
+<div class="brand"><h1 id="title">Marlon Pacheco</h1><p id="subtitle">Character Study · Clay</p></div>
+
+<div class="bar" id="bar">
+  <button data-mode="clay" class="on">Clay</button>
+  <button data-mode="pbr">PBR</button>
+  <button data-mode="normals">Normals</button>
+  <span class="sep"></span>
+  <button id="wireBtn" title="Wireframe overlay">Wire</button>
+  <button id="spinBtn" title="Turntable"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
+</div>
+
+<button id="panelBtn" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+
+<aside class="panel hidden" id="panel">
+  <div class="sec">
+    <h3>Clay</h3>
+    <div class="sw" id="claySw"></div>
+    <div class="row"><label>Roughness</label><input id="rough" type="range" min="0" max="1" step="0.01"><output id="roughO"></output></div>
+    <div class="row"><label>Sheen</label><input id="sheen" type="range" min="0" max="1" step="0.01"><output id="sheenO"></output></div>
+  </div>
+  <div class="sec">
+    <h3>Normal map</h3>
+    <div class="row"><label>Strength</label><input id="nStr" type="range" min="0" max="3" step="0.01"><output id="nStrO"></output></div>
+    <div class="row"><label>Flip green (DirectX)</label><label class="toggle"><input id="nFlip" type="checkbox"><span></span></label></div>
+    <div class="studio-only">
+      <div class="row"><label>Apply to</label><select id="nTarget"><option value="*">All materials</option></select></div>
+      <button class="btn" id="nLoad">Load normal map…</button>
+      <input id="nFile" type="file" accept="image/*" hidden>
+      <div class="msg" id="nMsg"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>Light</h3>
+    <div class="row"><label>Rotation</label><input id="lRot" type="range" min="-180" max="180" step="1"><output id="lRotO"></output></div>
+    <div class="row"><label>Height</label><input id="lHgt" type="range" min="5" max="85" step="1"><output id="lHgtO"></output></div>
+    <div class="row"><label>Exposure</label><input id="expo" type="range" min="0.3" max="2" step="0.01"><output id="expoO"></output></div>
+    <div class="row"><label>Environment</label><input id="envI" type="range" min="0" max="2" step="0.01"><output id="envIO"></output></div>
+    <div class="row"><label>Ambient occlusion</label><label class="toggle"><input id="aoOn" type="checkbox"><span></span></label></div>
+    <div class="row"><label>Ground shadow</label><label class="toggle"><input id="shOn" type="checkbox"><span></span></label></div>
+  </div>
+  <div class="sec">
+    <h3>Background</h3>
+    <div class="sw" id="bgSw"></div>
+  </div>
+  <div class="sec studio-only" id="animSec" hidden>
+    <h3>Animation</h3>
+    <div class="row"><select id="clipSel"></select></div>
+  </div>
+  <div class="sec studio-only">
+    <h3>Model</h3>
+    <button class="btn" id="mLoad">Load .glb model…</button>
+    <input id="mFile" type="file" accept=".glb,.gltf" hidden>
+    <button class="btn" id="shotBtn">Save screenshot</button>
+    <div class="msg" id="mMsg">Or drop a .glb or a normal map anywhere.</div>
+  </div>
+</aside>
+
+<div class="stats" id="stats"></div>
+<div class="hint">Drop .glb model or normal map</div>
+<div class="loading" id="loading">Loading</div>
+
+</section>
+  <section class="tile intro">
+    <div class="tags"><span>Real-time character</span><span>Game-ready</span><span>2026</span></div>
+    <h2>Bare Knuckle Fighter</h2>
+    <p>A game-ready fighter, shown live in the browser. Drag the model to orbit it, and switch between clay, PBR, normals and wireframe.</p>
+  </section>
+  <figure class="tile pic head"><img data-snap="face" alt="Clay close-up"><figcaption class="cap">Face · clay</figcaption></figure>
+  <section class="tile specs">
+    <div><b data-stat="tris">–</b><small>Triangles</small></div>
+    <div><b data-stat="size">–</b><small>GLB, web-ready</small></div>
+    <div><b data-stat="tex">–</b><small>Textures</small></div>
+    <div><b data-stat="meshes">–</b><small>Meshes</small></div>
+    
+  </section>
+  <figure class="tile pic nrm"><img data-snap="normals" alt="Normal-map view"><figcaption class="cap">Normals</figcaption></figure>
+  <figure class="tile pic wire"><img data-snap="wire" alt="Wireframe over clay"><figcaption class="cap">Topology</figcaption></figure>
+  <section class="tile proc"><h3>Process</h3><div class="steps"><div>Sculpt</div><div>Retopology</div><div>Bake</div><div>Real-time</div></div></section>
+  <section class="tile cta"><h3>Commissions</h3><p>Open for character work.</p><a href="#" target="_top">Get in touch</a></section>
+  <nav class="tile more"><h3>More characters</h3><a class="card here" style="--card-accent:#d9d9d9" href="#" target="_top"><span>Real-time character</span><b>Bare Knuckle Fighter</b></a><a class="card" style="--card-accent:#ff6a3d" href="#" target="_top"><span>Risk of Rain 2 · Boss</span><b>Boss 01</b></a><a class="card" style="--card-accent:#36d6ff" href="#" target="_top"><span>Risk of Rain 2 · Boss</span><b>Boss 02</b></a></nav>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ============================================================
+   CONFIG: edit this block for your Wix page
+   ============================================================ */
+const CONFIG = {
+  title: 'Marlon Pacheco',
+  subtitle: 'Real-time · Clay',
+  mode: 'showcase',          // 'studio' = all tools (testing)  |  'showcase' = viewer only (Wix visitors)
+  glbUrl: 'https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/Fighter_Char_V10_Game_Export.glb',   // public URL of your .glb (Wix Media, GitHub Pages, etc.). Empty = placeholder bust
+  normalMapUrl: '',        // optional: normal map applied to every material (uses the model's UVs)
+  startMode: 'clay',       // 'clay' | 'pbr' | 'normals'
+  clayColor: '#a9a6a1',
+  roughness: 0.62,
+  sheen: 0.15,
+  normalStrength: 1.0,
+  flipGreen: false,        // true for DirectX-style normal maps (ZBrush/Substance "DirectX" export)
+  lightRotation: 50,
+  lightHeight: 32,
+  exposure: 0.82,
+  envIntensity: 0.4,
+  ao: true,
+  groundShadow: true,
+  background: '#2b2b2d',
+  autoRotate: true,
+  panelOpen: false,
+  gridFloor: false,
+  rimColor: '#ffffff',
+  keyColor: '#ffffff',
+  placeholder: 'bust'
+};
+Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/Fighter_Char_V10_Game_Export.glb", "subtitle": "Real-time \u00b7 Clay"});
+/* URL overrides: ?glb=URL&normal=URL&mode=showcase&clay=%23aaaaaa&bg=%23333333&spin=0 */
+const P = new URLSearchParams(location.search);
+if (P.get('glb')) CONFIG.glbUrl = P.get('glb');
+if (P.get('normal')) CONFIG.normalMapUrl = P.get('normal');
+if (P.get('mode')) CONFIG.mode = P.get('mode');
+if (P.get('clay')) CONFIG.clayColor = P.get('clay');
+if (P.get('bg')) CONFIG.background = P.get('bg');
+if (P.get('spin')) CONFIG.autoRotate = P.get('spin') !== '0';
+if (P.get('title')) CONFIG.title = P.get('title');
+if (P.get('subtitle')) CONFIG.subtitle = P.get('subtitle');
+
+const $ = id => document.getElementById(id);
+if (CONFIG.mode === 'showcase') document.querySelector('.stage').classList.add('showcase');
+$('title').textContent = CONFIG.title;
+$('subtitle').textContent = CONFIG.subtitle;
+
+/* ---------- renderer / scene ---------- */
+const host = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = CONFIG.exposure;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(CONFIG.background);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = envTex;
+scene.environmentIntensity = CONFIG.envIntensity;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 1000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.autoRotate = CONFIG.autoRotate; controls.autoRotateSpeed = 0.8;
+
+/* key, fill, rim */
+const key = new THREE.DirectionalLight(0xffffff, 2.1);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+const fill = new THREE.DirectionalLight(0xdfe4ea, 0.3);
+const rim = new THREE.DirectionalLight(0xffffff, 1.6);
+scene.add(key, key.target, fill, rim);
+rim.color.set(CONFIG.rimColor); key.color.set(CONFIG.keyColor);
+const grid = new THREE.GridHelper(1, 24, CONFIG.rimColor, CONFIG.rimColor);
+grid.material.transparent = true; grid.material.opacity = 0.16; grid.material.depthWrite = false; grid.visible = CONFIG.gridFloor; scene.add(grid);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.28 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+scene.add(ground);
+
+/* post: GTAO for the clay look */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 1, 1);
+gtao.output = GTAOPass.OUTPUT.Default;
+gtao.blendIntensity = 0.85;
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
+
+/* ---------- state ---------- */
+window.__v = () => ({ camera, controls, setMode, setWire, S, frame });
+const S = {
+  mode: CONFIG.startMode, wire: false, root: null, meshes: [], mixer: null, actions: [],
+  radius: 1, center: new THREE.Vector3(), userNormal: null, userNormalTarget: '*'
+};
+const clayMat = new THREE.MeshPhysicalMaterial({
+  color: CONFIG.clayColor, roughness: CONFIG.roughness, metalness: 0,
+  sheen: CONFIG.sheen, sheenRoughness: 0.8, sheenColor: new THREE.Color(0xffffff)
+});
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x111111, wireframe: true, transparent: true, opacity: 0.22, depthWrite: false });
+wireMat.polygonOffset = true;
+
+/* per-mesh clay/normal materials keep that mesh's own normal map */
+function makeDerived(mesh) {
+  const src = mesh.userData.origMat;
+  const srcs = Array.isArray(src) ? src : [src];
+  const clays = [], nrms = [];
+  for (const m of srcs) {
+    const nm = m.normalMap || null;
+    const c = clayMat.clone();
+    c.normalMap = nm; c.userData.srcName = m.name || '';
+    const n = new THREE.MeshNormalMaterial({ normalMap: nm });
+    n.userData.srcName = m.name || '';
+    if (mesh.isSkinnedMesh) { /* skinning is automatic in r170 */ }
+    clays.push(c); nrms.push(n);
+  }
+  mesh.userData.clay = Array.isArray(src) ? clays : clays[0];
+  mesh.userData.nrm = Array.isArray(src) ? nrms : nrms[0];
+}
+const asList = m => Array.isArray(m) ? m : [m];
+
+function eachDerived(fn) {
+  for (const mesh of S.meshes) {
+    asList(mesh.userData.clay).forEach(m => fn(m, mesh));
+    asList(mesh.userData.nrm).forEach(m => fn(m, mesh));
+  }
+}
+
+function applyClaySettings() {
+  for (const mesh of S.meshes) for (const m of asList(mesh.userData.clay)) {
+    m.color.set(clayMat.color); m.roughness = clayMat.roughness; m.sheen = clayMat.sheen;
+    m.needsUpdate = false;
+  }
+}
+function applyNormalSettings() {
+  const s = +$('nStr').value, fy = $('nFlip').checked ? -1 : 1;
+  const set = m => { if (m.normalScale) m.normalScale.set(s, s * fy); };
+  eachDerived(set);
+  for (const mesh of S.meshes) asList(mesh.userData.origMat).forEach(set);
+}
+
+function setMode(mode) {
+  S.mode = mode;
+  for (const mesh of S.meshes) {
+    mesh.material = mode === 'pbr' ? mesh.userData.origMat : mode === 'normals' ? mesh.userData.nrm : mesh.userData.clay;
+  }
+  document.querySelectorAll('#bar [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+}
+
+function setWire(on) {
+  S.wire = on; $('wireBtn').classList.toggle('on', on);
+  for (const mesh of S.meshes) {
+    if (on && !mesh.userData.wire) {
+      let w;
+      if (mesh.isSkinnedMesh) { w = new THREE.SkinnedMesh(mesh.geometry, wireMat); w.bind(mesh.skeleton, mesh.bindMatrix); }
+      else w = new THREE.Mesh(mesh.geometry, wireMat);
+      w.renderOrder = 2; w.raycast = () => {};
+      mesh.add(w); mesh.userData.wire = w;
+      if (mesh.isSkinnedMesh) { w.bindMode = mesh.bindMode; w.matrixAutoUpdate = false; w.matrix.identity(); }
+    }
+    if (mesh.userData.wire) mesh.userData.wire.visible = on;
+  }
+}
+
+/* ---------- model ---------- */
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+
+function clearModel() {
+  if (!S.root) return;
+  scene.remove(S.root);
+  S.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); } });
+  S.root = null; S.meshes = []; S.mixer = null; S.actions = [];
+}
+
+function useModel(root, clips = []) {
+  clearModel();
+  S.root = root; scene.add(root);
+  root.updateMatrixWorld(true);
+  const mats = new Set();
+  let tris = 0;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    o.userData.origMat = o.material;
+    asList(o.material).forEach(m => { mats.add(m.name || 'Unnamed'); if (m.normalMap) m.normalMap.colorSpace = THREE.NoColorSpace; });
+    makeDerived(o); S.meshes.push(o);
+    const g = o.geometry; tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+  });
+  /* frame: put model on the floor, centered */
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  root.position.x -= ctr.x; root.position.z -= ctr.z; root.position.y -= box.min.y;
+  root.updateMatrixWorld(true);
+  const h = size.y || 1;
+  S.radius = Math.max(size.x, size.y, size.z) * 0.5 || 1; S.size = size.clone();
+  S.center.set(0, h * 0.5, 0);
+  frame();
+  ground.scale.setScalar(S.radius * 12); grid.scale.setScalar(S.radius * 5); grid.position.y = 0.001;
+  placeLights();
+  /* normal-map target list */
+  const sel = $('nTarget'); sel.length = 1;
+  [...mats].sort().forEach(n => sel.add(new Option(n, n)));
+  /* animations */
+  const cs = $('clipSel'); cs.length = 0;
+  if (clips.length) {
+    S.mixer = new THREE.AnimationMixer(root);
+    S.actions = clips.map(c => S.mixer.clipAction(c));
+    clips.forEach((c, i) => cs.add(new Option(c.name || `Clip ${i + 1}`, i)));
+    cs.add(new Option('Bind pose (none)', -1));
+    S.actions[0].play();
+    $('animSec').hidden = false;
+  } else $('animSec').hidden = true;
+  if (S.userNormal) applyUserNormal(S.userNormal, S.userNormalTarget, true);
+  applyNormalSettings(); setMode(S.mode); setWire(S.wire);
+  setTimeout(() => afterModel(Math.round(tris), mats.size), 60);
+  $('stats').textContent = `${Math.round(tris).toLocaleString()} TRIS · ${S.meshes.length} MESHES · ${mats.size} MATERIALS`;
+}
+
+function frame() {
+  const r = S.radius, vf = camera.fov * Math.PI / 180, sz = S.size || new THREE.Vector3(r * 2, r * 2, r * 2);
+  const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+  const dist = Math.max((sz.y * 0.5 * 1.24) / Math.tan(vf / 2), (Math.max(sz.x, sz.z) * 0.5 * 1.25) / Math.tan(hf / 2)) + Math.max(sz.x, sz.z) * 0.5;
+  const dir = new THREE.Vector3(0.35, 0.18, 1).normalize();
+  camera.position.copy(S.center).addScaledVector(dir, dist);
+  camera.near = dist / 100; camera.far = dist * 20; camera.updateProjectionMatrix();
+  controls.target.copy(S.center);
+  controls.minDistance = r * 0.4; controls.maxDistance = dist * 3;
+  controls.maxPolarAngle = Math.PI * 0.53;
+  controls.update();
+  gtao.updateGtaoMaterial({ radius: r * 0.12, distanceExponent: 1.5, thickness: r * 0.08, scale: 1 });
+}
+
+function placeLights() {
+  const r = S.radius, d = r * 4;
+  const az = THREE.MathUtils.degToRad(+$('lRot').value), el = THREE.MathUtils.degToRad(+$('lHgt').value);
+  key.position.set(Math.sin(az) * Math.cos(el) * d, S.center.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
+  key.target.position.copy(S.center);
+  const sc = key.shadow.camera; sc.left = -r * 1.6; sc.right = r * 1.6; sc.top = r * 1.6; sc.bottom = -r * 1.6; sc.near = 0.1 * r; sc.far = d * 2.5; sc.updateProjectionMatrix();
+  fill.position.set(-Math.sin(az) * d, S.center.y + d * 0.2, -Math.cos(az) * d * 0.2 + d * 0.6);
+  rim.position.set(-Math.sin(az) * d, S.center.y + d * 0.8, -Math.cos(az) * d);
+}
+
+async function loadGLB(src, label) {
+  $('loading').classList.add('on');
+  try {
+    const gltf = await loader.loadAsync(src);
+    useModel(gltf.scene, gltf.animations || []);
+    $('mMsg').textContent = `Loaded ${label || 'model'}.`;
+  } catch (e) {
+    console.error(e); $('mMsg').textContent = 'Could not load that model. Use a .glb file (embedded textures).';
+    if (!S.root) useModel(makePlaceholder());
+  } finally { $('loading').classList.remove('on'); }
+}
+
+/* ---------- user normal map ---------- */
+const texLoader = new THREE.TextureLoader();
+function prepNormal(t) { t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.needsUpdate = true; return t; }
+function applyUserNormal(tex, target = '*', silent) {
+  S.userNormal = tex; S.userNormalTarget = target;
+  let n = 0;
+  for (const mesh of S.meshes) {
+    const origs = asList(mesh.userData.origMat), clays = asList(mesh.userData.clay), nrms = asList(mesh.userData.nrm);
+    origs.forEach((m, i) => {
+      if (target !== '*' && (m.name || 'Unnamed') !== target) return;
+      if (!mesh.geometry.attributes.uv) return;
+      for (const x of [m, clays[i], nrms[i]]) { x.normalMap = tex; x.needsUpdate = true; }
+      n++;
+    });
+  }
+  applyNormalSettings();
+  if (!silent) $('nMsg').textContent = n ? `Normal map applied to ${n} material${n > 1 ? 's' : ''}.` : 'No matching material with UVs.';
+}
+function loadNormalFile(file) {
+  const url = URL.createObjectURL(file);
+  texLoader.load(url, t => applyUserNormal(prepNormal(t), $('nTarget').value), undefined,
+    () => $('nMsg').textContent = 'Could not read that image.');
+}
+
+/* ---------- placeholder bust with procedural sculpt normals ---------- */
+function noise2(w, h, seed) {
+  const g = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453; return s - Math.floor(s); };
+  return (x, y, f) => {
+    const xf = x * f, yf = y * f, xi = Math.floor(xf), yi = Math.floor(yf), tx = xf - xi, ty = yf - yi;
+    const wrap = (a, m) => ((a % m) + m) % m, F = Math.round(f);
+    const a = g(wrap(xi, F), wrap(yi, F)), b = g(wrap(xi + 1, F), wrap(yi, F)), c = g(wrap(xi, F), wrap(yi + 1, F)), d = g(wrap(xi + 1, F), wrap(yi + 1, F));
+    const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  };
+}
+function sculptNormalMap(size = 512) {
+  const n = noise2(size, size, 3.1), hgt = new Float32Array(size * size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size, v = y / size;
+    let h = 0, amp = 1, f = 8;
+    for (let o = 0; o < 5; o++) { h += n(u, v, f) * amp; amp *= 0.55; f *= 2; }
+    const strokes = Math.sin((u * 10 + v * 3 + n(u, v, 4) * 3.0) * Math.PI * 2) * 0.05;  /* soft rake-brush strokes */
+    hgt[y * size + x] = h + strokes;
+  }
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const ctx = c.getContext('2d'), img = ctx.createImageData(size, size), k = 1.1;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const at = (xx, yy) => hgt[((yy + size) % size) * size + ((xx + size) % size)];
+    const dx = (at(x + 1, y) - at(x - 1, y)) * k, dy = (at(x, y + 1) - at(x, y - 1)) * k;
+    const len = Math.hypot(dx, dy, 1), i = (y * size + x) * 4;
+    img.data[i] = (-dx / len * 0.5 + 0.5) * 255; img.data[i + 1] = (dy / len * 0.5 + 0.5) * 255;
+    img.data[i + 2] = (1 / len * 0.5 + 0.5) * 255; img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(4, 3); t.anisotropy = 8;
+  return t;
+}
+function makePlaceholder() {
+  const nm = sculptNormalMap();
+  const mat = new THREE.MeshStandardMaterial({ name: 'Sculpt', color: 0x8f8780, roughness: 0.6, normalMap: nm });
+  const base = new THREE.MeshStandardMaterial({ name: 'Pedestal', color: 0x3a3a3d, roughness: 0.4, metalness: 0.05 });
+  const g = new THREE.Group(); g.name = 'Placeholder';
+  const G = (x, y, z, cx, cy, cz, sx, sy, sz) => Math.exp(-(((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2 + ((z - cz) / sz) ** 2));
+  /* head: one sphere pushed into a face, like blocking out in a sculpt app */
+  const hg = new THREE.SphereGeometry(1, 256, 192), hp = hg.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < hp.count; i++) {
+    v.fromBufferAttribute(hp, i);
+    const { x, y, z } = v; let d = 0;
+    const front = Math.max(0, z);
+    d += 0.07 * G(x, y, z, 0, 0.3, -0.55, 0.6, 0.5, 0.5);                       // back of skull
+    d += 0.07 * G(Math.abs(x), y, z, 0, 0.14, 0.9, 0.55, 0.07, 0.35) * front;    // brow ridge
+    d -= 0.09 * G(Math.abs(x), y, z, 0.31, 0.0, 0.86, 0.13, 0.09, 0.2);          // eye sockets
+    d += 0.03 * G(Math.abs(x), y, z, 0.31, -0.01, 0.9, 0.08, 0.05, 0.15);        // eyelids
+    d += 0.2 * G(x, y, z, 0, -0.16, 0.95, 0.09, 0.22, 0.3);                     // nose bridge
+    d += 0.1 * G(x, y, z, 0, -0.33, 1.0, 0.13, 0.08, 0.3);                      // nose tip
+    d += 0.05 * G(Math.abs(x), y, z, 0.1, -0.36, 0.95, 0.07, 0.05, 0.2);        // nostrils
+    d += 0.06 * G(Math.abs(x), y, z, 0.48, -0.15, 0.72, 0.18, 0.15, 0.25);      // cheekbones
+    d -= 0.04 * G(Math.abs(x), y, z, 0.42, -0.42, 0.78, 0.15, 0.15, 0.25);      // cheek hollows
+    d += 0.05 * G(x, y, z, 0, -0.53, 0.95, 0.2, 0.05, 0.25);                     // upper lip
+    d -= 0.025 * G(x, y, z, 0, -0.6, 0.97, 0.18, 0.015, 0.25);                   // mouth line
+    d += 0.05 * G(x, y, z, 0, -0.67, 0.92, 0.17, 0.05, 0.25);                    // lower lip
+    d += 0.08 * G(x, y, z, 0, -0.9, 0.7, 0.22, 0.14, 0.3);                       // chin
+    d += 0.1 * G(Math.abs(x), y, z, 1.0, -0.05, 0, 0.08, 0.22, 0.14);            // ears
+    let sx = 0.8, sz = 0.92;
+    if (y < -0.15) sx *= 1 - 0.32 * Math.min(1, (-y - 0.15) / 0.85);             // jaw taper
+    if (y < -0.3) sz *= 1 - 0.12 * Math.min(1, (-y - 0.3) / 0.7);
+    v.multiplyScalar(1 + d); v.x *= sx; v.z *= sz;
+    hp.setXYZ(i, v.x, v.y, v.z);
+  }
+  hg.computeVertexNormals();
+  const head = new THREE.Mesh(hg, mat); head.scale.setScalar(0.47); head.position.set(0, 1.52, 0.05); head.rotation.x = -0.06;
+  /* neck + chest/shoulders as a lathe, flattened front to back */
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.24, 0.45, 96, 8), mat); neck.position.set(0, 1.08, -0.02);
+  const prof = [[0.0, 0.0], [0.7, 0.0], [0.86, 0.06], [0.92, 0.18], [0.98, 0.42], [1.0, 0.6], [0.88, 0.78], [0.55, 0.9], [0.3, 0.96], [0.2, 1.0]]
+    .map(([r, y]) => new THREE.Vector2(r, y));
+  const bust = new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(48), 160), mat);
+  bust.scale.set(0.78, 1.0, 0.42); bust.position.y = 0.0;
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.5, 96), base); ped.position.y = -0.25;
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.06, 96), base); plate.position.y = -0.53;
+  g.add(head, neck, bust, ped, plate);
+  return g;
+}
+
+
+/* ---------- bento: live stats + auto stills from the loaded model ---------- */
+function setStat(k, v) { document.querySelectorAll(`[data-stat="${k}"]`).forEach(e => e.textContent = v); }
+function afterModel(tris, matCount) {
+  let maxTex = 0; const texs = new Set();
+  S.meshes.forEach(m => asList(m.userData.origMat).forEach(mt => ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap'].forEach(k => {
+    const t = mt[k]; if (t && t.image) { texs.add(t); maxTex = Math.max(maxTex, t.image.width || 0); } })));
+  setStat('tris', tris.toLocaleString()); setStat('meshes', S.meshes.length); setStat('mats', matCount);
+  setStat('tex', texs.size ? `${texs.size} × ${maxTex >= 1000 ? Math.round(maxTex / 1024) + 'K' : maxTex}` : 'None');
+  try {
+    const e = performance.getEntriesByType('resource').filter(r => /\.glb(\?|$)/i.test(r.name)).pop();
+    const b = e && (e.encodedBodySize || e.transferSize); setStat('size', b ? (b / 1048576).toFixed(1) + ' MB' : (CONFIG.glbUrl ? 'GLB' : '—'));
+  } catch (_) { setStat('size', 'GLB'); }
+  snapshots();
+}
+function snapshots() {
+  const imgs = [...document.querySelectorAll('img[data-snap]')]; if (!imgs.length || !S.root) return;
+  const r2 = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  const W = 640, H = 820; r2.setPixelRatio(1); r2.setSize(W, H, false);
+  r2.outputColorSpace = THREE.SRGBColorSpace; r2.toneMapping = renderer.toneMapping; r2.toneMappingExposure = renderer.toneMappingExposure;
+  r2.shadowMap.enabled = true; r2.shadowMap.type = THREE.PCFSoftShadowMap;
+  const cam = new THREE.PerspectiveCamera(28, W / H, camera.near, camera.far);
+  const box = new THREE.Box3().setFromObject(S.root), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+  const keep = { mode: S.mode, wire: S.wire };
+  const SHOTS = { face: ['clay', false, 0.78, 1.0, 0.35], normals: ['normals', false, 0.45, 0.97, -0.25], wire: ['clay', true, 0.3, 0.78, 0.55], full: ['clay', false, 0, 1, 0.4] };
+  for (const img of imgs) {
+    const [mode, wire, a, b, side] = SHOTS[img.dataset.snap] || SHOTS.full;
+    const cy = box.min.y + size.y * (a + b) / 2, h = Math.max(size.y * (b - a), Math.max(size.x, size.z) * 0.6);
+    const dist = (h * 0.7) / Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) + Math.max(size.x, size.z) * 0.5;
+    cam.position.set(mid.x + dist * side, cy + h * 0.06, mid.z + dist); cam.lookAt(mid.x, cy, mid.z);
+    setMode(mode); setWire(wire); r2.render(scene, cam);
+    img.src = r2.domElement.toDataURL('image/jpeg', 0.86); img.closest('.pic')?.classList.add('ready');
+  }
+  setMode(keep.mode); setWire(keep.wire); r2.dispose(); r2.forceContextLoss();
+}
+/* placeholder mech, shown until a boss .glb is set */
+function makeRobot() {
+  const steel = new THREE.MeshStandardMaterial({ name: 'Plating', color: 0x8b9399, roughness: 0.45, metalness: 0.6 });
+  const dark = new THREE.MeshStandardMaterial({ name: 'Frame', color: 0x2a2f35, roughness: 0.5, metalness: 0.7 });
+  const glow = new THREE.MeshStandardMaterial({ name: 'Core', color: 0x111111, emissive: new THREE.Color(CONFIG.rimColor), emissiveIntensity: 2.2 });
+  const g = new THREE.Group(); g.name = 'Placeholder Unit';
+  const B = (w, h, d, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d, 2, 2, 2), m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); g.add(o); return o; };
+  const C = (r1, r2, h, m, x, y, z, rx = 0, rz = 0, seg = 24) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); g.add(o); return o; };
+  C(1.15, 1.3, 0.25, dark, 0, 0.12, 0, 0, 0, 8);                     // base plate
+  C(0.32, 0.45, 1.1, dark, 0, 0.8, 0);                                 // hip column
+  B(1.5, 0.5, 0.9, steel, 0, 1.45, 0);                                 // pelvis block
+  B(2.1, 1.3, 1.2, steel, 0, 2.35, 0, 0.05);                           // torso
+  B(1.4, 0.3, 1.25, dark, 0, 1.85, 0);                                 // waist band
+  C(0.32, 0.32, 0.12, glow, 0, 2.4, 0.62, Math.PI / 2);                // chest core
+  B(1.0, 0.6, 0.8, steel, 0, 3.3, 0.05, 0.08);                         // head
+  B(0.8, 0.12, 0.05, glow, 0, 3.33, 0.46);                             // visor
+  B(0.12, 0.5, 0.12, dark, 0.32, 3.75, -0.1); B(0.12, 0.35, 0.12, dark, -0.32, 3.7, -0.1);  // antennae
+  for (const s of [-1, 1]) {
+    C(0.42, 0.42, 0.5, dark, s * 1.3, 2.75, 0, 0, Math.PI / 2);        // shoulder joint
+    B(0.85, 0.55, 1.0, steel, s * 1.45, 3.05, 0, 0, 0, s * -0.25);     // pauldron
+    B(0.45, 1.1, 0.5, steel, s * 1.5, 2.05, 0.05);                     // upper arm
+    C(0.2, 0.2, 0.45, dark, s * 1.5, 1.45, 0.05, 0, Math.PI / 2);      // elbow
+    B(0.6, 1.0, 0.65, steel, s * 1.55, 0.95, 0.15, -0.15);             // forearm
+    B(0.12, 0.35, 0.12, dark, s * 1.42, 0.35, 0.35); B(0.12, 0.35, 0.12, dark, s * 1.68, 0.35, 0.35);  // claws
+  }
+  return g;
+}
+
+/* ---------- UI wiring ---------- */
+const CLAYS = ['#a9a6a1', '#9c9a97', '#c9b7a3', '#a7a9ad', '#6f6d6b'];
+const BGS = ['#2b2b2d', '#1b1b1c', '#4a4a4d', '#8a8a8d', '#cfcfd1'];
+function swatches(el, list, current, onPick) {
+  list.forEach(c => {
+    const b = document.createElement('button'); b.style.background = c; b.title = c;
+    if (c === current) b.classList.add('on');
+    b.onclick = () => { el.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); onPick(c); };
+    el.appendChild(b);
+  });
+  const pick = document.createElement('input'); pick.type = 'color'; pick.value = current; pick.title = 'Custom';
+  pick.oninput = () => { el.querySelectorAll('button').forEach(x => x.classList.remove('on')); onPick(pick.value); };
+  el.appendChild(pick);
+}
+swatches($('claySw'), CLAYS, CONFIG.clayColor, c => { clayMat.color.set(c); applyClaySettings(); });
+swatches($('bgSw'), BGS, CONFIG.background, c => {
+  scene.background.set(c);
+  const lum = new THREE.Color(c).getHSL({}).l;
+  ground.material.opacity = lum > 0.5 ? 0.18 : 0.28;
+  
+});
+
+function slider(id, val, fmt, on) {
+  const el = $(id), out = $(id + 'O'); el.value = val;
+  const upd = () => { if (out) out.textContent = fmt(+el.value); on(+el.value); };
+  el.addEventListener('input', upd); upd();
+}
+slider('rough', CONFIG.roughness, v => v.toFixed(2), v => { clayMat.roughness = v; applyClaySettings(); });
+slider('sheen', CONFIG.sheen, v => v.toFixed(2), v => { clayMat.sheen = v; applyClaySettings(); });
+slider('nStr', CONFIG.normalStrength, v => v.toFixed(2), () => applyNormalSettings());
+$('nFlip').checked = CONFIG.flipGreen; $('nFlip').onchange = applyNormalSettings;
+slider('lRot', CONFIG.lightRotation, v => v + '°', () => placeLights());
+slider('lHgt', CONFIG.lightHeight, v => v + '°', () => placeLights());
+slider('expo', CONFIG.exposure, v => v.toFixed(2), v => renderer.toneMappingExposure = v);
+slider('envI', CONFIG.envIntensity, v => v.toFixed(2), v => scene.environmentIntensity = v);
+$('aoOn').checked = CONFIG.ao; $('shOn').checked = CONFIG.groundShadow;
+$('aoOn').onchange = () => gtao.enabled = $('aoOn').checked; gtao.enabled = CONFIG.ao;
+$('shOn').onchange = () => ground.visible = $('shOn').checked; ground.visible = CONFIG.groundShadow;
+
+
+document.querySelectorAll('#bar [data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('wireBtn').onclick = () => setWire(!S.wire);
+$('spinBtn').classList.toggle('on', controls.autoRotate);
+$('spinBtn').onclick = () => { controls.autoRotate = !controls.autoRotate; $('spinBtn').classList.toggle('on', controls.autoRotate); };
+const panel = $('panel'); if (CONFIG.panelOpen) panel.classList.remove('hidden');
+$('panelBtn').onclick = () => panel.classList.toggle('hidden');
+
+$('mLoad').onclick = () => $('mFile').click();
+$('mFile').onchange = e => { const f = e.target.files[0]; if (f) loadGLB(URL.createObjectURL(f), f.name); e.target.value = ''; };
+$('nLoad').onclick = () => $('nFile').click();
+$('nFile').onchange = e => { const f = e.target.files[0]; if (f) loadNormalFile(f); e.target.value = ''; };
+$('clipSel').onchange = e => {
+  const i = +e.target.value; S.actions.forEach(a => a.stop());
+  if (i >= 0) S.actions[i].reset().play();
+  else S.root.traverse(o => { if (o.isSkinnedMesh) o.skeleton.pose(); });
+};
+$('shotBtn').onclick = () => {
+  composer.render();
+  const a = document.createElement('a'); a.download = 'clay-render.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click();
+};
+
+/* drag & drop (studio mode) */
+if (CONFIG.mode !== 'showcase') {
+  addEventListener('dragover', e => { e.preventDefault(); document.querySelector('.stage').classList.add('drag'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) document.querySelector('.stage').classList.remove('drag'); });
+  addEventListener('drop', e => {
+    e.preventDefault(); document.querySelector('.stage').classList.remove('drag');
+    const f = e.dataTransfer.files[0]; if (!f) return;
+    if (/\.(glb|gltf)$/i.test(f.name)) loadGLB(URL.createObjectURL(f), f.name);
+    else if (f.type.startsWith('image/')) { panel.classList.remove('hidden'); loadNormalFile(f); }
+  });
+}
+/* stop auto-rotate while the visitor drags, resume after */
+let idleT; controls.addEventListener('start', () => { S.touched = true; clearTimeout(idleT); controls.userRot = controls.autoRotate; controls.autoRotate = false; });
+controls.addEventListener('end', () => { idleT = setTimeout(() => { if (controls.userRot) controls.autoRotate = true; }, 2500); });
+
+/* ---------- resize / loop ---------- */
+function resize() {
+  const w = host.clientWidth || 1, h = host.clientHeight || 1;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (S.root && !S.touched) frame();
+}
+new ResizeObserver(resize).observe(host); resize();
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (S.mixer) S.mixer.update(dt);
+  controls.update();
+  if (gtao.enabled && S.mode !== 'normals') composer.render(); else renderer.render(scene, camera);
+});
+
+/* ---------- start ---------- */
+(async () => {
+  if (CONFIG.glbUrl) await loadGLB(CONFIG.glbUrl, CONFIG.glbUrl.split('/').pop().split('?')[0]);
+  else useModel(CONFIG.placeholder === 'robot' ? makeRobot() : makePlaceholder());
+  if (CONFIG.normalMapUrl) texLoader.load(CONFIG.normalMapUrl, t => applyUserNormal(prepNormal(t), '*', true));
+  setMode(CONFIG.startMode);
+})();
+</script>
+</body>
+</html>
