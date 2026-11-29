@@ -192,7 +192,7 @@
   <button id="spinBtn" title="Turntable"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
 </div>
 
-<button id="panelBtn" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+<button id="panelBtn" hidden style="display:none" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 
 <aside class="panel hidden" id="panel">
   <div class="sec">
@@ -302,7 +302,7 @@ const CONFIG = {
   keyColor: '#ffffff',
   placeholder: 'bust'
 };
-Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Solus_Wing_web.glb", "subtitle": "Solus Wing \u00b7 Clay", "clayColor": "#8e969c", "background": "#0b0f14", "rimColor": "#35e0e6", "keyColor": "#eefcff", "gridFloor": true, "placeholder": "robot", "roughness": 0.5, "envIntensity": 0.5, "exposure": 0.6});
+Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Solus_Wing_web.glb", "subtitle": "Solus Wing \u00b7 Real-time", "startMode": "pbr", "lockLighting": true, "clayColor": "#8e969c", "background": "#0b0f14", "rimColor": "#35e0e6", "keyColor": "#eefcff", "gridFloor": true, "placeholder": "robot", "roughness": 0.5, "envIntensity": 0.5, "exposure": 0.6});
 /* URL overrides: ?glb=URL&normal=URL&mode=showcase&clay=%23aaaaaa&bg=%23333333&spin=0 */
 const P = new URLSearchParams(location.search);
 if (P.get('glb')) CONFIG.glbUrl = P.get('glb');
@@ -798,6 +798,7 @@ S.boot = async () => {
   else useModel(CONFIG.placeholder === 'robot' ? makeRobot() : makePlaceholder());
   if (CONFIG.normalMapUrl) texLoader.load(CONFIG.normalMapUrl, t => applyUserNormal(prepNormal(t), '*', true));
   setMode(CONFIG.startMode);
+if (CONFIG.lockLighting) { $('panelBtn')?.remove(); $('panel')?.remove(); }
 };
 </script>
 </body>
