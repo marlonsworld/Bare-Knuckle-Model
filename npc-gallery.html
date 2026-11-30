@@ -41,7 +41,7 @@
   .stage .brand h1{font-family:var(--label);letter-spacing:.14em}
   .stage .brand p{color:var(--accent)}
   .card{border-radius:4px}.card b{text-transform:uppercase;letter-spacing:.03em}
-  @media (max-width:760px){.readout{display:none}}
+  @media (max-width:1000px){.readout{display:none}}
 
 
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -83,13 +83,14 @@
   .card b{position:relative;font:600 17px/1.15 var(--display)}
   .card span{position:relative;font:500 11.5px/1.3 var(--label);color:var(--ink2)}
   .card.here{outline:1.5px solid var(--card-accent);outline-offset:-1.5px}
-  @media (max-width:760px){
+  @media (max-width:1000px){
     .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;
       grid-template-areas:"stage stage" "intro intro" "head nrm" "specs specs" "wire wire" "proc proc" "cta cta" "more more"}
     .stage{aspect-ratio:4/5}.intro{gap:16px}.intro h2{font-size:calc(var(--h-size) * .8)}
     .head,.nrm{aspect-ratio:3/4}.specs{grid-template-columns:repeat(4,1fr);padding:18px 14px;gap:8px}.specs b{font-size:17px}.specs small{font-size:10.5px}
     .wire{aspect-ratio:16/10}.proc{min-height:120px}.cta{min-height:170px}.more{grid-template-columns:1fr}
   }
+  @media (min-width:741px) and (max-width:1000px){.bento{max-width:760px}}
 
 
   .gal{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:12px;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense}
@@ -107,7 +108,7 @@
   .shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .w2{grid-column:span 2}.h2{grid-row:span 2}
   .shot.hide{display:none}
-  @media (min-width:761px){.gal.all{grid-template-rows:repeat(5,200px)}
+  @media (min-width:1001px){.gal.all{grid-template-rows:repeat(5,200px)}
     .gal.all .ghead{grid-area:1/1/2/3}.gal.all .p0{grid-area:1/3/3/5}.gal.all .p1{grid-area:2/1/3/2}.gal.all .p2{grid-area:2/2/4/3}
     .gal.all .p3{grid-area:3/1/4/2}.gal.all .p4{grid-area:3/3/4/5}.gal.all .p5{grid-area:4/1/5/2}.gal.all .p6{grid-area:4/2/5/3}
     .gal.all .p7{grid-area:4/3/5/5}.gal.all .p8{grid-area:5/1/6/3}.gal.all .p9{grid-area:5/3/6/5}}
@@ -118,7 +119,7 @@
   .lb .t b{color:var(--accent)}
   .lb button{position:absolute;background:rgba(14,18,23,.9);border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:3px;cursor:pointer;font:600 18px/1 var(--label)}
   .lb .x{top:14px;right:16px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
-  @media (max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.ghead{grid-column:1/-1;grid-row:span 2}.ghead h2{font-size:32px}.w2{grid-column:span 2}.lb{padding:56px 8px}}
+  @media (max-width:1000px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.ghead{grid-column:1/-1;grid-row:span 2}.ghead h2{font-size:32px}.w2{grid-column:span 2}.lb{padding:56px 8px}}
 
 </style>
 </head>

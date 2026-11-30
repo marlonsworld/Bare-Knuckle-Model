@@ -41,7 +41,7 @@
   .stage .brand h1{font-family:var(--label);letter-spacing:.14em}
   .stage .brand p{color:var(--accent)}
   .card{border-radius:4px}.card b{text-transform:uppercase;letter-spacing:.03em}
-  @media (max-width:760px){.readout{display:none}}
+  @media (max-width:1000px){.readout{display:none}}
 
 
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -83,13 +83,14 @@
   .card b{position:relative;font:600 17px/1.15 var(--display)}
   .card span{position:relative;font:500 11.5px/1.3 var(--label);color:var(--ink2)}
   .card.here{outline:1.5px solid var(--card-accent);outline-offset:-1.5px}
-  @media (max-width:760px){
+  @media (max-width:1000px){
     .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;
       grid-template-areas:"stage stage" "intro intro" "head nrm" "specs specs" "wire wire" "proc proc" "cta cta" "more more"}
     .stage{aspect-ratio:4/5}.intro{gap:16px}.intro h2{font-size:calc(var(--h-size) * .8)}
     .head,.nrm{aspect-ratio:3/4}.specs{grid-template-columns:repeat(4,1fr);padding:18px 14px;gap:8px}.specs b{font-size:17px}.specs small{font-size:10.5px}
     .wire{aspect-ratio:16/10}.proc{min-height:120px}.cta{min-height:170px}.more{grid-template-columns:1fr}
   }
+  @media (min-width:741px) and (max-width:1000px){.bento{max-width:760px}}
 
 :root{
     --bg:#2b2b2d; --panel:rgba(32,32,34,.86); --line:rgba(255,255,255,.08);
@@ -168,14 +169,14 @@
 
 
 
-  @media (min-width:761px){
+  @media (min-width:1001px){
     .bento{grid-template-columns:repeat(4,1fr);grid-template-rows:270px 170px 250px 220px auto;
       grid-template-areas:"stage stage stage intro" "stage stage stage specs" "stage stage stage nrm" "head wire proc cta" "more more more more"}
     .intro h2{font-size:clamp(30px,3vw,44px);line-height:.95}
     .intro{padding:22px 22px}.intro .readout{display:none}.intro p{font-size:13px;line-height:1.45}
     .specs{padding:18px 20px}
   }
-  @media (max-width:760px){.stage{aspect-ratio:auto!important;height:540px}}
+  @media (max-width:1000px){.stage{aspect-ratio:auto!important;height:540px}}
 </style>
 <script type="importmap">
 { "imports": {
@@ -185,7 +186,7 @@
 </script>
 </head>
 <body>
-<main class="bento" style="--more-n:3">
+<main class="bento" style="--more-n:2">
   <section class="stage tile">
 <div id="view"></div>
 <div class="vignette"></div>
@@ -276,7 +277,7 @@
   <figure class="tile pic wire"><img data-snap="wcore" alt="Wireframe over clay"><i class="scan"></i><figcaption class="cap">Topology</figcaption></figure>
   <section class="tile proc"><h3>Process</h3><div class="steps"><div>Concept</div><div>Hard-surface</div><div>Texture</div><div>In-game</div></div></section>
   <section class="tile cta"><h3>// Contact</h3><p>Need hard-surface characters?</p><a href="#" target="_top">Get in touch</a></section>
-  <nav class="tile more"><h3>More characters</h3><div class="card" style="--card-accent:#d9d9d9"><span>Real-time character · on this page</span><b>Bare Knuckle Fighter</b></div><div class="card here" style="--card-accent:#35e0e6"><span>Viewing now</span><b>Solus Wing</b></div><div class="card" style="--card-accent:#c9f03c"><span>Risk of Rain 2 · on this page</span><b>Worker Unit</b></div></nav>
+  <nav class="tile more"><h3>More characters</h3><div class="card here" style="--card-accent:#35e0e6"><span>Viewing now</span><b>Solus Wing</b></div><div class="card" style="--card-accent:#c9f03c"><span>Risk of Rain 2 · on this page</span><b>Worker Unit</b></div></nav>
 </main>
 <script type="module">
 import * as THREE from 'three';
