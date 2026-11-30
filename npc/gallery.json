@@ -1,0 +1,82 @@
+[
+ {
+  "file": "npc_01.webp",
+  "who": "Orbs",
+  "cap": "Lit orb set",
+  "tag": "orbs",
+  "w": 993,
+  "h": 597
+ },
+ {
+  "file": "npc_02.webp",
+  "who": "Junk Cube",
+  "cap": "Textured",
+  "tag": "junk",
+  "w": 761,
+  "h": 727
+ },
+ {
+  "file": "npc_03.webp",
+  "who": "Fan",
+  "cap": "Textured crate",
+  "tag": "fan",
+  "w": 553,
+  "h": 491
+ },
+ {
+  "file": "npc_04.webp",
+  "who": "Junk Cube",
+  "cap": "Sculpt",
+  "tag": "junk",
+  "w": 763,
+  "h": 659
+ },
+ {
+  "file": "npc_05.webp",
+  "who": "Orbs",
+  "cap": "Pyramid orbs",
+  "tag": "orbs",
+  "w": 1009,
+  "h": 573
+ },
+ {
+  "file": "npc_06.webp",
+  "who": "Fan",
+  "cap": "Wireframe",
+  "tag": "fan",
+  "w": 779,
+  "h": 622
+ },
+ {
+  "file": "npc_07.webp",
+  "who": "Junk Cube",
+  "cap": "Clay pass",
+  "tag": "junk",
+  "w": 825,
+  "h": 715
+ },
+ {
+  "file": "npc_08.webp",
+  "who": "Orbs",
+  "cap": "Cube orbs",
+  "tag": "orbs",
+  "w": 1054,
+  "h": 585
+ },
+ {
+  "file": "npc_09.webp",
+  "who": "Orbs",
+  "cap": "In-game test",
+  "tag": "orbs",
+  "w": 912,
+  "h": 702
+ },
+ {
+  "file": "npc_10.webp",
+  "who": "Fan",
+  "cap": "In-game",
+  "tag": "fan",
+  "w": 584,
+  "h": 462
+ }
+]

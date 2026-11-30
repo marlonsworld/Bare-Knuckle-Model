@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPC Assets · Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{--accent:#ff9a3c;--page:#07090c;--tile:#0e1217;--tile2:#131920;--line:color-mix(in srgb,var(--accent) 22%,transparent);--ink:#e6edf2;--ink2:#93a1ad;--ink3:#5b6874;
+    --step:#2a333d;--cta:var(--accent);--cta-ink:#07090c;--r:6px;--pill:3px;
+    --body:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--display:"Rajdhani","Inter",sans-serif;--label:"JetBrains Mono",ui-monospace,Consolas,monospace;--num:"Rajdhani","Inter",sans-serif;
+    --h-weight:700;--h-size:46px;--h-track:.02em;--h-case:uppercase}
+  body{background:
+     linear-gradient(color-mix(in srgb,var(--accent) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,
+     linear-gradient(90deg,color-mix(in srgb,var(--accent) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,var(--page)}
+  .tile{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+  .tile:before,.tile:after{content:"";position:absolute;width:16px;height:16px;z-index:3;pointer-events:none;border:2px solid var(--accent)}
+  .tile:before{left:8px;top:8px;border-right:0;border-bottom:0}
+  .tile:after{right:8px;bottom:8px;border-left:0;border-top:0}
+  .stage.tile:before,.stage.tile:after{opacity:.9}
+  .pic:after{background:none}
+  .pic img{filter:saturate(.9) contrast(1.05)}
+  .pic .scan{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+  .cap{border-radius:2px;background:rgba(7,9,12,.75);border-left:2px solid var(--accent);text-transform:uppercase}
+  .intro h2 em{font-style:normal;color:var(--accent)}
+  .tags span:first-child{color:var(--accent);border-color:var(--accent)}
+  .readout{position:absolute;right:16px;top:16px;font:500 10.5px/1.5 var(--label);color:var(--ink3);text-align:right}
+  .readout i{font-style:normal;color:var(--accent)}
+  .specs b{font-size:32px}
+  .specs .bar2{grid-column:1/-1;height:4px;background:var(--step);position:relative;overflow:hidden}
+  .specs .bar2:after{content:"";position:absolute;inset:0 38% 0 0;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .cta{background:linear-gradient(var(--accent),var(--accent)) ,var(--accent)}
+  .cta:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;border:0;width:auto;
+    background:repeating-linear-gradient(-45deg,#07090c 0 8px,transparent 8px 16px);opacity:.55}
+  .cta:before{display:none}
+  .stage .bar,.stage #panelBtn,.stage .panel{border-radius:4px}
+  .stage .bar button{border-radius:3px;font-family:var(--label);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .stage .bar button.on{background:var(--accent);color:#07090c}
+  .stage .brand h1{font-family:var(--label);letter-spacing:.14em}
+  .stage .brand p{color:var(--accent)}
+  .card{border-radius:4px}.card b{text-transform:uppercase;letter-spacing:.03em}
+  @media (max-width:760px){.readout{display:none}}
+
+
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{background:var(--page);color:var(--ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+  .bento{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:12px;
+    grid-template-columns:1.32fr 1fr 1fr;grid-template-rows:200px 270px 270px 210px auto;
+    grid-template-areas:"stage intro intro" "stage head specs" "stage head nrm" "wire proc cta" "more more more"}
+  .tile{position:relative;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);overflow:hidden}
+  .stage{grid-area:stage;container:stage/inline-size}
+  .intro{grid-area:intro;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+  .intro h2{font:var(--h-weight) var(--h-size)/1.02 var(--display);letter-spacing:var(--h-track);text-transform:var(--h-case)}
+  .intro p{color:var(--ink2);max-width:54ch;font-size:14.5px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tags span{font:500 11.5px/1 var(--label);color:var(--ink2);border:1px solid var(--line);border-radius:var(--pill);padding:6px 10px;background:rgba(255,255,255,.03)}
+  .pic{background:var(--tile2)}
+  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s}
+  .pic.ready img{opacity:1}
+  .cap{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--label);letter-spacing:.06em;color:var(--ink);
+    background:rgba(10,10,12,.6);backdrop-filter:blur(6px);padding:6px 9px;border-radius:var(--pill);z-index:2}
+  .head{grid-area:head}.nrm{grid-area:nrm}.wire{grid-area:wire}
+  .specs{grid-area:specs;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-content:center}
+  .specs b{display:block;font:600 26px/1.1 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .specs small{color:var(--ink3);font:500 11.5px/1.3 var(--label)}
+  .proc{grid-area:proc;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+  .proc h3,.cta h3,.more h3{font:500 12px/1 var(--label);color:var(--ink3);letter-spacing:.06em}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .steps div{border-top:2px solid var(--step);padding-top:8px;font-size:12.5px;color:var(--ink2)}
+  .steps div:last-child{border-color:var(--accent);color:var(--ink)}
+  .cta{grid-area:cta;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cta);color:var(--cta-ink);border:0}
+  .cta h3{color:var(--cta-ink);opacity:.7}
+  .cta p{font:600 22px/1.15 var(--display)}
+  .cta a{align-self:flex-start;color:var(--cta-ink);text-decoration:none;font-weight:600;font-size:13.5px;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+  .more{grid-area:more;padding:18px;display:grid;grid-template-columns:repeat(var(--more-n),1fr);gap:12px;align-items:stretch}
+  .more h3{grid-column:1/-1}
+  .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:128px;padding:16px;border-radius:calc(var(--r) - 6px);
+    background:var(--tile2);border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--card-accent);transform:translateY(-2px)}
+  .card:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,var(--card-accent),transparent 60%);opacity:.22}
+  .card b{position:relative;font:600 17px/1.15 var(--display)}
+  .card span{position:relative;font:500 11.5px/1.3 var(--label);color:var(--ink2)}
+  .card.here{outline:1.5px solid var(--card-accent);outline-offset:-1.5px}
+  @media (max-width:760px){
+    .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;
+      grid-template-areas:"stage stage" "intro intro" "head nrm" "specs specs" "wire wire" "proc proc" "cta cta" "more more"}
+    .stage{aspect-ratio:4/5}.intro{gap:16px}.intro h2{font-size:calc(var(--h-size) * .8)}
+    .head,.nrm{aspect-ratio:3/4}.specs{grid-template-columns:repeat(4,1fr);padding:18px 14px;gap:8px}.specs b{font-size:17px}.specs small{font-size:10.5px}
+    .wire{aspect-ratio:16/10}.proc{min-height:120px}.cta{min-height:170px}.more{grid-template-columns:1fr}
+  }
+
+
+  .gal{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:12px;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense}
+  .ghead{grid-column:span 2;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+  .ghead h2{font:700 40px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+  .ghead h2 em{font-style:normal;color:var(--accent)}
+  .ghead p{color:var(--ink2);font-size:14px;max-width:46ch}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips button{font:500 11px/1 var(--label);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);background:transparent;border:1px solid var(--line);border-radius:3px;padding:8px 10px;cursor:pointer}
+  .chips button.on{background:var(--accent);border-color:var(--accent);color:#07090c}
+  .shot{cursor:zoom-in;padding:0;border:0;text-align:left;color:inherit;font:inherit}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .shot:hover img{transform:scale(1.04)}
+  .shot .cap b{color:var(--c)}
+  .shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .w2{grid-column:span 2}.h2{grid-row:span 2}
+  .shot.hide{display:none}
+  @media (min-width:761px){.gal.all{grid-template-rows:repeat(5,200px)}
+    .gal.all .ghead{grid-area:1/1/2/3}.gal.all .p0{grid-area:1/3/3/5}.gal.all .p1{grid-area:2/1/3/2}.gal.all .p2{grid-area:2/2/4/3}
+    .gal.all .p3{grid-area:3/1/4/2}.gal.all .p4{grid-area:3/3/4/5}.gal.all .p5{grid-area:4/1/5/2}.gal.all .p6{grid-area:4/2/5/3}
+    .gal.all .p7{grid-area:4/3/5/5}.gal.all .p8{grid-area:5/1/6/3}.gal.all .p9{grid-area:5/3/6/5}}
+  .lb{position:fixed;inset:0;z-index:20;background:rgba(4,6,8,.94);display:none;align-items:center;justify-content:center;padding:56px 64px}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 0 0 1px var(--line)}
+  .lb .t{position:absolute;left:24px;bottom:18px;font:500 12px/1.4 var(--label);color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+  .lb .t b{color:var(--accent)}
+  .lb button{position:absolute;background:rgba(14,18,23,.9);border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:3px;cursor:pointer;font:600 18px/1 var(--label)}
+  .lb .x{top:14px;right:16px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
+  @media (max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.ghead{grid-column:1/-1;grid-row:span 2}.ghead h2{font-size:32px}.w2{grid-column:span 2}.lb{padding:56px 8px}}
+
+</style>
+</head>
+<body>
+<main class="gal all" id="gal">
+  <section class="tile ghead"><div class="readout">ARCHIVE // NPC<br>FILES <i>10</i></div>
+    <div class="chips"><button class="on" data-f="*">All</button><button data-f="junk">Junk Cube</button><button data-f="orbs">Orbs</button><button data-f="fan">Fan</button></div>
+    <h2>NPC <em>Assets</em></h2>
+    <p>Props from the Junk Cube, Orbs and Fan sets: sculpts, wireframes, textures and in-engine captures. Click any image to enlarge it.</p>
+  </section>
+  <button class="tile pic shot ready p0 w2 h2" data-tag="orbs" data-i="0" style="--c:#35e0e6"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_01.webp" alt="Orbs – Lit orb set"><i class="scan"></i><span class="cap"><b>Orbs</b> · Lit orb set</span></button><button class="tile pic shot ready p1 " data-tag="junk" data-i="1" style="--c:#d9d9d9"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_02.webp" alt="Junk Cube – Textured"><i class="scan"></i><span class="cap"><b>Junk Cube</b> · Textured</span></button><button class="tile pic shot ready p2 h2" data-tag="fan" data-i="2" style="--c:#ff9a3c"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_03.webp" alt="Fan – Textured crate"><i class="scan"></i><span class="cap"><b>Fan</b> · Textured crate</span></button><button class="tile pic shot ready p3 " data-tag="junk" data-i="3" style="--c:#d9d9d9"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_04.webp" alt="Junk Cube – Sculpt"><i class="scan"></i><span class="cap"><b>Junk Cube</b> · Sculpt</span></button><button class="tile pic shot ready p4 w2" data-tag="orbs" data-i="4" style="--c:#35e0e6"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_05.webp" alt="Orbs – Pyramid orbs"><i class="scan"></i><span class="cap"><b>Orbs</b> · Pyramid orbs</span></button><button class="tile pic shot ready p5 " data-tag="fan" data-i="5" style="--c:#ff9a3c"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_06.webp" alt="Fan – Wireframe"><i class="scan"></i><span class="cap"><b>Fan</b> · Wireframe</span></button><button class="tile pic shot ready p6 " data-tag="junk" data-i="6" style="--c:#d9d9d9"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_07.webp" alt="Junk Cube – Clay pass"><i class="scan"></i><span class="cap"><b>Junk Cube</b> · Clay pass</span></button><button class="tile pic shot ready p7 w2" data-tag="orbs" data-i="7" style="--c:#35e0e6"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_08.webp" alt="Orbs – Cube orbs"><i class="scan"></i><span class="cap"><b>Orbs</b> · Cube orbs</span></button><button class="tile pic shot ready p8 h2" data-tag="orbs" data-i="8" style="--c:#35e0e6"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_09.webp" alt="Orbs – In-game test"><i class="scan"></i><span class="cap"><b>Orbs</b> · In-game test</span></button><button class="tile pic shot ready p9 w2" data-tag="fan" data-i="9" style="--c:#ff9a3c"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_10.webp" alt="Fan – In-game"><i class="scan"></i><span class="cap"><b>Fan</b> · In-game</span></button>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img id="lbImg" alt=""><div class="t" id="lbT"></div>
+  <button class="x" id="lbX" aria-label="Close">×</button><button class="p" id="lbP" aria-label="Previous">‹</button><button class="n" id="lbN" aria-label="Next">›</button></div>
+<script>
+{
+  const D = [{"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_01.webp", "who": "Orbs", "cap": "Lit orb set", "tag": "orbs"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_02.webp", "who": "Junk Cube", "cap": "Textured", "tag": "junk"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_03.webp", "who": "Fan", "cap": "Textured crate", "tag": "fan"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_04.webp", "who": "Junk Cube", "cap": "Sculpt", "tag": "junk"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_05.webp", "who": "Orbs", "cap": "Pyramid orbs", "tag": "orbs"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_06.webp", "who": "Fan", "cap": "Wireframe", "tag": "fan"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_07.webp", "who": "Junk Cube", "cap": "Clay pass", "tag": "junk"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_08.webp", "who": "Orbs", "cap": "Cube orbs", "tag": "orbs"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_09.webp", "who": "Orbs", "cap": "In-game test", "tag": "orbs"}, {"src": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/npc/gallery/npc_10.webp", "who": "Fan", "cap": "In-game", "tag": "fan"}]; let cur = 0, filt = '*';
+  const lb = document.getElementById('lb'), im = document.getElementById('lbImg'), t = document.getElementById('lbT');
+  const vis = () => D.map((d, i) => i).filter(i => filt === '*' || D[i].tag === filt);
+  const show = i => { cur = i; im.src = D[i].src; im.alt = D[i].who + ' – ' + D[i].cap; t.innerHTML = '<b></b> · <span></span>'; t.querySelector('b').textContent = D[i].who; t.querySelector('span').textContent = D[i].cap; lb.classList.add('on'); };
+  const step = d => { const v = vis(), k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); };
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+  document.getElementById('lbX').onclick = () => lb.classList.remove('on');
+  document.getElementById('lbP').onclick = () => step(-1); document.getElementById('lbN').onclick = () => step(1);
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('on'); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+    filt = b.dataset.f; document.getElementById('gal').classList.toggle('all', filt === '*'); document.querySelectorAll('.chips button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.shot').forEach(s => s.classList.toggle('hide', filt !== '*' && s.dataset.tag !== filt));
+  }));
+}
+</script>
+</body>
+</html>
