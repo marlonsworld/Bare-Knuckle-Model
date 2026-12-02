@@ -289,6 +289,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 /* ============================================================
    CONFIG: edit this block for your Wix page
@@ -319,7 +320,7 @@ const CONFIG = {
   keyColor: '#ffffff',
   placeholder: 'bust'
 };
-Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Solus_Wing_web.glb", "subtitle": "Solus Wing \u00b7 Real-time", "startMode": "pbr", "tuneLights": true, "lockLighting": true, "keyIntensity": 2.5, "fillIntensity": 0.9, "rimIntensity": 3.2, "glow": 0.75, "lightRotation": 50, "lightHeight": 32, "sheen": 0.21, "normalStrength": 1.81, "clayColor": "#8e969c", "background": "#8a8a8d", "rimColor": "#35e0e6", "keyColor": "#eefcff", "gridFloor": true, "placeholder": "robot", "roughness": 0.5, "envIntensity": 0.4, "exposure": 0.18});
+Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Solus_Wing_web_v2.glb", "subtitle": "Solus Wing \u00b7 Real-time", "startMode": "pbr", "tuneLights": true, "lockLighting": true, "keyIntensity": 2.5, "fillIntensity": 0.9, "rimIntensity": 3.2, "glow": 2.0, "bloom": 0.6, "lightRotation": 50, "lightHeight": 32, "sheen": 0.21, "normalStrength": 1.81, "clayColor": "#8e969c", "background": "#8a8a8d", "rimColor": "#35e0e6", "keyColor": "#eefcff", "gridFloor": true, "placeholder": "robot", "roughness": 0.5, "envIntensity": 0.4, "exposure": 0.18});
 /* URL overrides: ?glb=URL&normal=URL&mode=showcase&clay=%23aaaaaa&bg=%23333333&spin=0 */
 const P = new URLSearchParams(location.search);
 if (P.get('glb')) CONFIG.glbUrl = P.get('glb');
@@ -380,6 +381,9 @@ const gtao = new GTAOPass(scene, camera, 1, 1);
 gtao.output = GTAOPass.OUTPUT.Default;
 gtao.blendIntensity = 0.85;
 composer.addPass(gtao);
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), CONFIG.bloom || 0, CONFIG.bloomRadius ?? 0.45, CONFIG.bloomThreshold ?? 0.85);
+bloom.enabled = (CONFIG.bloom || 0) > 0;
+composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 /* ---------- state ---------- */
@@ -806,7 +810,7 @@ renderer.setAnimationLoop(() => {
   const dt = clock.getDelta();
   if (S.mixer) S.mixer.update(dt);
   controls.update();
-  if (gtao.enabled && S.mode !== 'normals') composer.render(); else renderer.render(scene, camera);
+  if ((gtao.enabled || (bloom.enabled && S.mode === 'pbr')) && S.mode !== 'normals') { bloom.strength = S.mode === 'pbr' ? (CONFIG.bloom || 0) : 0; composer.render(); } else renderer.render(scene, camera);
 });
 
 /* ---------- start ---------- */
