@@ -186,7 +186,7 @@
 </script>
 </head>
 <body>
-<main class="bento" style="--more-n:4">
+<main class="bento" style="--more-n:2">
   <section class="stage tile">
 <div id="view"></div>
 <div class="vignette"></div>
@@ -202,7 +202,7 @@
   <button id="spinBtn" title="Turntable"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
 </div>
 
-<button id="panelBtn" hidden style="display:none" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+<button id="panelBtn" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 
 <aside class="panel hidden" id="panel">
   <div class="sec">
@@ -277,7 +277,7 @@
   <figure class="tile pic wire"><img data-snap="wcore" alt="Wireframe over clay"><i class="scan"></i><figcaption class="cap">Topology</figcaption></figure>
   <section class="tile proc"><h3>Process</h3><div class="steps"><div>Concept</div><div>Hard-surface</div><div>Texture</div><div>In-game</div></div></section>
   <section class="tile cta"><h3>// Contact</h3><p>Need hard-surface characters?</p><a href="#" target="_top">Get in touch</a></section>
-  <nav class="tile more"><h3>More characters</h3><div class="card" style="--card-accent:#35e0e6"><span>Risk of Rain 2 · Boss · on this page</span><b>Solus Wing</b></div><div class="card here" style="--card-accent:#c9f03c"><span>Viewing now</span><b>Worker Unit</b></div><div class="card" style="--card-accent:#f2b705"><span>Animated character · on this page</span><b>Football Player</b></div><div class="card" style="--card-accent:#d9d9d9"><span>Real-time character · on this page</span><b>Bare Knuckle Fighter</b></div></nav>
+  <nav class="tile more"><h3>More characters</h3><div class="card" style="--card-accent:#35e0e6"><span>Risk of Rain 2 · Boss · on this page</span><b>Solus Wing</b></div><div class="card here" style="--card-accent:#c9f03c"><span>Viewing now</span><b>Worker Unit</b></div></nav>
 </main>
 <script type="module">
 import * as THREE from 'three';
@@ -319,7 +319,7 @@ const CONFIG = {
   keyColor: '#ffffff',
   placeholder: 'bust'
 };
-Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Worker_Unit_web_v2.glb", "subtitle": "Worker Unit \u00b7 Real-time", "startMode": "pbr", "tuneLights": true, "lockLighting": true, "keyIntensity": 4.15, "fillIntensity": 2.55, "rimIntensity": 2.6, "glow": 2.4, "lightRotation": 115, "lightHeight": 5, "sheen": 0.6, "normalStrength": 3.0, "clayColor": "#8b959e", "background": "#1b1b1c", "rimColor": "#c9f03c", "keyColor": "#fbffee", "gridFloor": true, "placeholder": "robot", "roughness": 0.37, "envIntensity": 0.84, "exposure": 0.26});
+Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Worker_Unit_web_v2.glb", "subtitle": "Worker Unit \u00b7 Real-time", "startMode": "pbr", "tuneLights": true, "lockLighting": false, "keyIntensity": 4.15, "fillIntensity": 2.55, "rimIntensity": 2.6, "glow": 2.4, "lightRotation": 115, "lightHeight": 5, "sheen": 0.6, "normalStrength": 3.0, "clayColor": "#8b959e", "background": "#1b1b1c", "rimColor": "#c9f03c", "keyColor": "#fbffee", "gridFloor": true, "placeholder": "robot", "roughness": 0.37, "envIntensity": 0.84, "exposure": 0.26});
 /* URL overrides: ?glb=URL&normal=URL&mode=showcase&clay=%23aaaaaa&bg=%23333333&spin=0 */
 const P = new URLSearchParams(location.search);
 if (P.get('glb')) CONFIG.glbUrl = P.get('glb');
@@ -827,7 +827,6 @@ if (CONFIG.tuneLights && !S.tuned) { S.tuned = true;
   ['lRot','lHgt','expo','envI'].forEach(id => $(id).addEventListener('input', show)); show();
   $('copyLights').onclick = async () => { try { await navigator.clipboard.writeText(vals()); $('copyLights').textContent = 'Copied'; } catch { $('copyLights').textContent = 'Select the text above'; } setTimeout(() => $('copyLights').textContent = 'Copy values', 1800); };
 }
-if (CONFIG.lockLighting) { $('panelBtn')?.remove(); $('panel')?.remove(); }
 };
 </script>
 </body>
