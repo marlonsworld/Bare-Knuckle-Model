@@ -62,7 +62,7 @@
   .lb b{position:absolute;top:16px;right:22px;font:400 28px/1 var(--body);color:#fff}
 
   @media (max-width:1000px){
-    .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;
+    .bento{max-width:760px;grid-template-columns:1fr 1fr;grid-template-rows:auto;
       grid-template-areas:"vid vid" "intro intro" "proc proc" "sheet sheet" "pf ps" "pb tr"}
     .vid{aspect-ratio:16/9}.sheet{aspect-ratio:2.36/1}.pf,.ps,.pb,.tr{aspect-ratio:1/1}
     .proc{gap:16px}
