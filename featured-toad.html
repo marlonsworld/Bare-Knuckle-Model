@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Featured Character · Toad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff4d6;--gold1:#fff6b8;--gold2:#ffd23f;--gold3:#e88a0c;--gold4:#8a3b00;--violet:#2a0f45;--teal:#3de0c4;--slime:#9dff3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#12061f;color:var(--ink);font-family:"Barlow Condensed",system-ui,sans-serif;overflow:hidden}
+.hero{position:relative;height:100%;min-height:600px;overflow:hidden;isolation:isolate}
+
+/* ---------- sky ---------- */
+.sky{position:absolute;inset:0;z-index:-5;background:
+  radial-gradient(120% 70% at 50% 108%,#ff8a2a 0%,#ff4f6d 18%,#b02a86 34%,#5a1a7a 52%,#24093d 72%,#12061f 100%)}
+.stars{position:absolute;inset:0;z-index:-4;opacity:.75;background-image:
+  radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 8%,#ffe 60%,transparent),
+  radial-gradient(1.6px 1.6px at 43% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 61% 12%,#fdf 60%,transparent),
+  radial-gradient(1.3px 1.3px at 77% 26%,#fff 60%,transparent),radial-gradient(1px 1px at 89% 9%,#fff 60%,transparent),
+  radial-gradient(1.2px 1.2px at 6% 38%,#fff 60%,transparent),radial-gradient(1px 1px at 94% 41%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 52% 4%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 35% 33%,#ffd 60%,transparent);
+  animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.4}}
+.sun{position:absolute;z-index:-2;left:50%;top:47%;width:min(100%,88vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:linear-gradient(#ffe36b,#ff9b2e 45%,#ff3f7a 80%);
+  -webkit-mask:linear-gradient(#000 0 52%,transparent 52%),repeating-linear-gradient(to bottom,#000 0 12px,transparent 12px 17px);
+  mask:linear-gradient(#000 0 52%,transparent 52%),repeating-linear-gradient(to bottom,#000 0 12px,transparent 12px 17px);
+  filter:drop-shadow(0 0 60px rgba(255,120,80,.55));opacity:.9}
+.bolt{position:absolute;z-index:-2;opacity:0;filter:drop-shadow(0 0 10px #c9b8ff) drop-shadow(0 0 26px #8b5cff)}
+.bolt path{fill:none;stroke:#f3ecff;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.b1{left:8%;top:0;width:15vw;height:62%;animation:strike 7s 1.2s infinite}
+.b2{right:6%;top:0;width:12vw;height:55%;animation:strike 9s 4.4s infinite}
+@keyframes strike{0%,86%,100%{opacity:0}87%{opacity:1}88%{opacity:.25}89.5%{opacity:1}92%{opacity:0}}
+.flash{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80% 60% at 15% 0%,rgba(210,190,255,.35),transparent 60%);opacity:0;animation:strike 7s 1.2s infinite}
+.crags{position:absolute;left:0;right:0;bottom:0;z-index:-1;height:42%;pointer-events:none}
+.crags svg{position:absolute;bottom:0;width:100%;height:100%}
+.grain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+
+/* ---------- layout ---------- */
+.layout{position:relative;height:100%;display:grid;grid-template-columns:minmax(280px,1fr) minmax(360px,1.25fr) minmax(280px,1fr);align-items:center;gap:2vw;padding:3.5vh 4vw 4vh}
+.left{align-self:center;z-index:3}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;font:700 14px/1 "Barlow Condensed";letter-spacing:.24em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(#e0262b,#9b0f19);border:2px solid #ffd23f;border-radius:4px;box-shadow:0 3px 0 #4a0008,0 10px 24px rgba(0,0,0,.4);transform:skewX(-8deg)}
+.badge i{width:9px;height:9px;border-radius:50%;background:#ffd23f;box-shadow:inset 0 -2px 0 #a35a00}
+.title{position:relative;margin:22px 0 6px;font:400 clamp(84px,11.5vw,176px)/.86 "Bowlby One",Impact,sans-serif;letter-spacing:.02em;transform:skewX(-6deg) rotate(-3deg);transform-origin:left bottom}
+.title span{display:block;background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 38%,#fffbe0 49%,var(--gold3) 51%,#c45d00 78%,var(--gold2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #2a0a00;paint-order:stroke fill;
+  filter:drop-shadow(0 2px 0 #7a2c00) drop-shadow(0 4px 0 #6a2400) drop-shadow(0 6px 0 #5a1d00) drop-shadow(0 8px 0 #4a1600) drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.tagline{font:900 clamp(16px,1.6vw,24px)/1.15 "Cinzel",serif;letter-spacing:.16em;text-transform:uppercase;color:#ffe9b0;text-shadow:0 2px 0 #3a0d00,0 0 18px rgba(255,150,60,.45);margin-top:14px}
+.intro{max-width:30ch;margin-top:14px;font:500 clamp(15px,1.15vw,18px)/1.4 "Barlow Condensed";color:#f2dcff;opacity:.92}
+
+.stage{position:relative;height:100%;min-height:420px;z-index:2}
+#spin{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+#spin.drag{cursor:grabbing}
+#cv{display:block;width:100%;height:100%;filter:drop-shadow(0 0 2px rgba(190,255,120,.55)) drop-shadow(0 0 22px rgba(120,255,150,.28))}
+.halo{position:absolute;left:50%;top:46%;width:82%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,rgba(157,255,58,.20),rgba(80,220,200,.10) 55%,transparent 72%)}
+.shadow{position:absolute;left:50%;bottom:2%;width:62%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.hud{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:3}
+.hud button{width:40px;height:40px;border-radius:50%;border:2px solid #ffd23f;background:radial-gradient(#5a1d84,#2a0f45);color:#ffd23f;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 #120320}
+.hud button.on{background:radial-gradient(#ffd23f,#e88a0c);color:#2a0a00}
+.hud svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.hud .hint{white-space:nowrap;font:600 12px/1 "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;color:#f2dcff;opacity:.85;text-shadow:0 1px 2px #000}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font:700 14px "Barlow Condensed";letter-spacing:.3em;color:#ffd23f}
+.loading.off{display:none}
+
+/* file card, toy-box back style */
+.card{justify-self:end;width:min(100%,340px);z-index:3;padding:22px 22px 20px;position:relative;
+  background:linear-gradient(160deg,rgba(54,18,88,.92),rgba(24,8,44,.94));border:3px solid #ffd23f;border-radius:10px;
+  box-shadow:0 0 0 3px #2a0a00,0 0 0 6px #b0601a,0 18px 40px rgba(0,0,0,.55);clip-path:polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
+.card h3{font:900 15px/1 "Cinzel",serif;letter-spacing:.22em;color:#ffd23f;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h3:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#ffd23f,transparent)}
+.row{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 0;border-top:1px dashed rgba(255,210,63,.25);font:500 15px/1.25 "Barlow Condensed"}
+.row:first-of-type{border-top:0}
+.row b{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#c9a6ff;padding-top:2px}
+.row span{color:#fff4d6}
+.meter{height:8px;margin-top:4px;border-radius:4px;background:#1a0630;border:1px solid #5a2a8a;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--slime),#ffd23f)}
+.cta{display:flex;justify-content:center;margin-top:16px;padding:12px 14px;font:700 15px/1 "Barlow Condensed";letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:#2a0a00;
+  background:linear-gradient(#fff6b8,#ffd23f 45%,#e88a0c);border:2px solid #2a0a00;border-radius:6px;box-shadow:0 4px 0 #6a2400;transition:transform .12s}
+.cta:hover{transform:translateY(-2px)}
+.credit{margin-top:12px;text-align:center;font:600 11px/1.3 "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;color:#a98bd0}
+
+/* ---------- tablet / mobile: stacked ---------- */
+@media (max-width:1000px){
+  html,body{overflow:auto;height:auto}
+  .hero{height:auto;min-height:100vh}
+  .layout{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:18px;padding:34px 6vw 40px;height:auto;justify-items:center;text-align:center}
+  .left{display:flex;flex-direction:column;align-items:center}
+  .title{transform:skewX(-6deg) rotate(-2deg);transform-origin:center}
+  .intro{margin-inline:auto}
+  .stage{width:100%;max-width:640px;height:auto;aspect-ratio:1000/990;min-height:0}
+  .card{justify-self:center;width:min(100%,460px);text-align:left}
+  .sun{width:92%}
+  .b1{width:28vw;height:38%}.b2{width:22vw;height:34%}
+  .crags{height:34%}
+}
+@media (max-width:600px){
+  .layout{padding:26px 18px 30px}
+  .title{font-size:clamp(76px,24vw,112px);margin-top:16px}
+  .badge{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.bolt,.flash,.stars{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="Featured character: Toad">
+  <div class="sky"></div><div class="stars"></div>
+  <svg class="bolt b1" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M60 0 L40 70 L58 74 L30 150 L50 154 L18 240 L36 244 L10 300"/><path d="M40 70 L20 110" stroke-width="2"/><path d="M30 150 L62 190" stroke-width="2"/></svg>
+  <svg class="bolt b2" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M40 0 L62 60 L44 66 L72 140 L52 146 L80 230 L64 236 L88 300"/><path d="M62 60 L86 96" stroke-width="2"/></svg>
+  <div class="flash"></div>
+  <div class="crags" aria-hidden="true">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="#3a1058" d="M0 260 L70 190 L110 230 L170 120 L215 210 L260 170 L320 250 L380 160 L420 200 L470 110 L520 230 L600 190 L660 250 L720 180 L790 240 L850 140 L900 220 L960 170 L1030 250 L1090 130 L1140 210 L1200 160 L1260 240 L1330 150 L1390 220 L1440 180 L1440 400 L0 400Z"/></svg>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="#230a38" d="M0 320 L60 260 L120 300 L190 230 L240 290 L310 250 L370 310 L450 240 L520 300 L600 270 L680 320 L760 260 L840 310 L920 250 L990 300 L1060 240 L1130 300 L1210 260 L1290 320 L1360 250 L1440 300 L1440 400 L0 400Z"/></svg>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="#12061f" d="M0 360 L90 330 L170 350 L260 320 L360 352 L460 330 L560 356 L660 334 L760 358 L860 330 L960 354 L1060 332 L1160 356 L1260 334 L1360 354 L1440 340 L1440 400 L0 400Z"/></svg>
+  </div>
+
+  <div class="layout">
+    <div class="left">
+      <div class="badge"><i></i>Featured Character</div>
+      <h1 class="title"><span>TOAD</span></h1>
+      <p class="tagline">Warlord of the Mire</p>
+      <p class="intro">An original swamp brute with a gem-tipped war staff, sculpted, textured and rendered in Blender. Drag him to spin the full turntable.</p>
+    </div>
+
+    <div class="stage">
+      <div class="sun"></div><div class="halo"></div><div class="shadow"></div>
+      <div id="spin" role="img" aria-label="Toad turntable. Drag to rotate." tabindex="0"><canvas id="cv"></canvas></div>
+      <div class="loading" id="loading">Summoning…</div>
+      <div class="hud"><button id="spinBtn" class="on" title="Auto-rotate" aria-label="Toggle auto-rotate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button><span class="hint" id="hint">Drag to rotate</span></div>
+    </div>
+
+    <aside class="card">
+      <h3>File Card</h3>
+      <div class="row"><b>Name</b><span>Toad</span></div>
+      <div class="row"><b>Weapon</b><span>Gem war staff</span></div>
+      <div class="row"><b>Power</b><span>Swamp might<div class="meter"><i style="width:88%"></i></div></span></div>
+      <div class="row"><b>Built in</b><span>Blender · EEVEE</span></div>
+      <div class="row"><b>Turntable</b><span>72 frames · 5° per frame</span></div>
+      <a class="cta" href="mailto:kidexone@gmail.com?subject=Character%20art%20opportunity" target="_top">Get in touch</a>
+      <div class="credit">Character art by Marlon Pacheco</div>
+    </aside>
+  </div>
+  <div class="grain"></div>
+</section>
+<script>
+(()=>{
+const BASE='https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/toad/turntable_v1/', N=72, FPS=12;
+const cv=document.getElementById('cv'), box=document.getElementById('spin'), ctx=cv.getContext('2d');
+const load=document.getElementById('loading'), hint=document.getElementById('hint'), btn=document.getElementById('spinBtn');
+const imgs=new Array(N); let cur=0, auto=true, last=0, acc=0;
+const url=i=>BASE+'t_'+String(i).padStart(2,'0')+'.webp';
+function size(){const r=box.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); cv.width=Math.max(1,Math.round(r.width*d)); cv.height=Math.max(1,Math.round(r.height*d)); draw();}
+function nearest(i){for(let k=0;k<N/2;k++){for(const j of [i+k,i-k]){const m=((j%N)+N)%N; const im=imgs[m]; if(im&&im.complete&&im.naturalWidth) return im;}} return null;}
+function draw(){const im=nearest(cur); if(!im) return; const W=cv.width,H=cv.height, s=Math.min(W/im.naturalWidth,H/im.naturalHeight);
+  const w=im.naturalWidth*s,h=im.naturalHeight*s; ctx.clearRect(0,0,W,H); ctx.drawImage(im,(W-w)/2,H-h,w,h);}
+function get(i){return new Promise(res=>{const im=new Image(); im.decoding='async'; im.onload=im.onerror=()=>{if(i===0) load.classList.add('off'); draw(); res();}; im.src=url(i); imgs[i]=im;});}
+(async()=>{await get(0); const first=[],rest=[]; for(let i=1;i<N;i++)(i%4===0?first:rest).push(i);
+  await Promise.all(first.map(get)); for(let i=0;i<rest.length;i+=8) await Promise.all(rest.slice(i,i+8).map(get));})();
+function tick(t){if(auto){acc+=(t-last)/1000*FPS; while(acc>=1){cur=(cur+1)%N; acc-=1;} draw();} last=t; requestAnimationFrame(tick);} requestAnimationFrame(t=>{last=t;tick(t);});
+function setAuto(v){auto=v; btn.classList.toggle('on',v);}
+btn.addEventListener('click',()=>setAuto(!auto));
+let dx=0,sx=0,dragging=false,vel=0,lx=0,lt=0;
+const STEP=()=>Math.max(4,box.clientWidth/120);
+const stepBy=d=>{const st=STEP(); while(Math.abs(dx)>=st){cur=((cur+(dx>0?-1:1))%N+N)%N; dx+=dx>0?-st:st;}};
+box.addEventListener('pointerdown',e=>{dragging=true;sx=e.clientX;dx=0;lx=e.clientX;lt=performance.now();box.setPointerCapture(e.pointerId);box.classList.add('drag');setAuto(false);hint.style.opacity=0;});
+box.addEventListener('pointermove',e=>{if(!dragging) return; dx+=e.clientX-sx; sx=e.clientX; stepBy(); const now=performance.now(); vel=(e.clientX-lx)/Math.max(1,now-lt); lx=e.clientX; lt=now; draw();});
+const end=()=>{if(!dragging) return; dragging=false; box.classList.remove('drag'); let v=vel*16; (function coast(){if(Math.abs(v)<0.4) return; dx+=v; stepBy(); draw(); v*=0.92; requestAnimationFrame(coast);})();};
+box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){setAuto(false); cur=((cur+(e.key==='ArrowLeft'?1:-1))%N+N)%N; draw(); e.preventDefault();}});
+new ResizeObserver(size).observe(box); size();
+})();
+</script>
+</body>
+</html>
