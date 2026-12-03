@@ -83,6 +83,7 @@
     padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
   .bar button:hover{color:var(--t1)}
   .bar button.on{background:rgba(255,255,255,.12);color:var(--t1)}
+  .bar .mode{padding:7px 12px;border-radius:999px}
   .bar .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
   .bar svg{width:15px;height:15px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6}
   /* side panel */
@@ -183,6 +184,9 @@
     <div class="hint2" id="hint2">Drag to rotate</div>
     <div class="bar" id="bar">
       <button id="spinBtn" class="on" title="Auto-rotate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
+      <span class="sep"></span>
+      <button class="mode on" data-mode="beauty" title="Final render">Beauty</button>
+      <button class="mode" data-mode="clay" title="Untextured sculpt (press C)">Clay</button>
     </div>
     <div class="deg" id="deg">0°</div>
     <div class="loading on" id="loading">Loading</div>
@@ -190,7 +194,7 @@
   <section class="tile intro">
     <div class="tags"><span>Featured</span><span>Character</span><span>Blender EEVEE</span></div>
     <h2>Toad, <em>Warlord of the Mire</em></h2>
-    <p>An original swamp brute with a gem-tipped war staff, sculpted, textured and rendered in Blender. Drag to spin him through the full 72-frame turntable.</p>
+    <p>An original swamp brute with a gem-tipped war staff, sculpted, textured and rendered in Blender. Drag to spin him, and switch to <b>Clay</b> to see the untextured sculpt.</p>
   </section>
   <figure class="tile pic head ready"><img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/toad/turntable_v1/face.webp" alt="Toad face close-up" loading="lazy"><figcaption class="cap">Face</figcaption></figure>
   <section class="tile specs">
@@ -209,16 +213,24 @@
 const BASE='https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/toad/turntable_v1/', N=72, FPS=12;
 const cv=document.getElementById('cv'), box=document.getElementById('spin'), ctx=cv.getContext('2d');
 const deg=document.getElementById('deg'), load=document.getElementById('loading'), hint=document.getElementById('hint2'), btn=document.getElementById('spinBtn');
-const imgs=new Array(N); let cur=0, auto=true, last=0, acc=0, loaded=0;
-const url=i=>BASE+'t_'+String(i).padStart(2,'0')+'.webp';
+const SETS={beauty:{p:'t_',imgs:new Array(N),started:false},clay:{p:'c_',imgs:new Array(N),started:false}};
+let mode='beauty', imgs=SETS.beauty.imgs; let cur=0, auto=true, last=0, acc=0, loaded=0;
+const url=(i,set)=>BASE+set.p+String(i).padStart(2,'0')+'.webp';
 function size(){const r=box.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); draw();}
-function nearest(i){for(let k=0;k<N/2;k++){for(const j of [i+k,i-k]){const m=((j%N)+N)%N; if(imgs[m]&&imgs[m].complete&&imgs[m].naturalWidth) return imgs[m];}} return null;}
+const ok=im=>im&&im.complete&&im.naturalWidth;
+function nearest(i){const a=SETS[mode].imgs; if(ok(a[i])) return a[i]; if(mode!=='beauty'&&ok(SETS.beauty.imgs[i])) return SETS.beauty.imgs[i];
+  for(let k=1;k<N/2;k++){for(const j of [i+k,i-k]){const m=((j%N)+N)%N; if(ok(a[m])) return a[m];}} return null;}
 function draw(){const im=nearest(cur); if(!im) return; const W=cv.width,H=cv.height, s=Math.min(W/im.naturalWidth,H/im.naturalHeight)*0.94;
   const w=im.naturalWidth*s,h=im.naturalHeight*s; ctx.clearRect(0,0,W,H); ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
   deg.textContent=Math.round(cur*360/N)+'°';}
-function get(i){return new Promise(res=>{const im=new Image(); im.decoding='async'; im.onload=im.onerror=()=>{loaded++; if(i===0){load.classList.remove('on');} draw(); res();}; im.src=url(i); imgs[i]=im;});}
-(async()=>{await get(0); const first=[],rest=[]; for(let i=1;i<N;i++)(i%4===0?first:rest).push(i);
-  await Promise.all(first.map(get)); for(let i=0;i<rest.length;i+=8) await Promise.all(rest.slice(i,i+8).map(get));})();
+function get(i,set){return new Promise(res=>{const im=new Image(); im.decoding='async'; im.onload=im.onerror=()=>{loaded++; if(i===0){load.classList.remove('on');} draw(); res();}; im.src=url(i,set); set.imgs[i]=im;});}
+async function loadSet(name,first0){const set=SETS[name]; if(set.started) return; set.started=true; const g=i=>get(i,set);
+  if(first0!==undefined) await g(first0); const first=[],rest=[]; for(let i=0;i<N;i++){if(i===first0) continue; (i%4===0?first:rest).push(i);}
+  await Promise.all(first.map(g)); for(let i=0;i<rest.length;i+=8) await Promise.all(rest.slice(i,i+8).map(g));}
+loadSet('beauty',0).then(()=>setTimeout(()=>loadSet('clay'),1500));
+const modeBtns=[...document.querySelectorAll('.bar .mode')];
+function setMode(m){mode=m; modeBtns.forEach(b=>b.classList.toggle('on',b.dataset.mode===m)); if(!SETS[m].started) loadSet(m,cur); draw();}
+modeBtns.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation(); setMode(b.dataset.mode);}));
 function tick(t){if(auto){acc+=(t-last)/1000*FPS; while(acc>=1){cur=(cur+1)%N; acc-=1;} draw();} last=t; requestAnimationFrame(tick);} requestAnimationFrame(t=>{last=t;tick(t);});
 function setAuto(v){auto=v; btn.classList.toggle('on',v);}
 btn.addEventListener('click',()=>setAuto(!auto));
@@ -229,7 +241,7 @@ box.addEventListener('pointermove',e=>{if(!dragging) return; dx+=e.clientX-sx; s
   const now=performance.now(); vel=(e.clientX-lx)/Math.max(1,now-lt); lx=e.clientX; lt=now; draw();});
 const end=()=>{if(!dragging) return; dragging=false; box.classList.remove('drag'); let v=vel*16; (function coast(){if(Math.abs(v)<0.4) return; dx+=v; const st=STEP(); while(Math.abs(dx)>=st){cur=((cur+(dx>0?-1:1))%N+N)%N; dx+=dx>0?-st:st;} draw(); v*=0.92; requestAnimationFrame(coast);})();};
 box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
-box.tabIndex=0; box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){setAuto(false); cur=((cur+(e.key==='ArrowLeft'?1:-1))%N+N)%N; draw(); e.preventDefault();}});
+box.tabIndex=0; box.addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C'){setMode(mode==='clay'?'beauty':'clay'); return;}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){setAuto(false); cur=((cur+(e.key==='ArrowLeft'?1:-1))%N+N)%N; draw(); e.preventDefault();}});
 new ResizeObserver(size).observe(box); size();
 })();
 </script>
