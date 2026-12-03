@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madden Strikes Back · Game Concept</title>
+<style>
+  :root{--page:#1b1b1d;--tile:#252527;--tile2:#2b2b2d;--line:rgba(255,255,255,.07);--ink:#ececec;--ink2:#a4a4a8;--ink3:#6f6f74;
+    --imp:#c8102e;--gold:#d8a93a;--r:20px;--pill:999px;
+    --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{background:var(--page);color:var(--ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+  .bento{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:12px;
+    grid-template-columns:repeat(4,1fr);grid-template-rows:270px 250px 430px 290px;
+    grid-template-areas:"vid vid vid intro" "vid vid vid proc" "sheet sheet sheet sheet" "pf ps pb tr"}
+  .tile{position:relative;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);overflow:hidden}
+  .lbl{font:500 12px/1 var(--body);color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+  .cap{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--body);letter-spacing:.06em;color:var(--ink);
+    background:rgba(10,10,12,.62);backdrop-filter:blur(6px);padding:6px 9px;border-radius:var(--pill);z-index:2;pointer-events:none}
+  .cap.ai:after{content:" · AI-assisted";color:var(--ink2)}
+
+  /* video */
+  .vid{grid-area:vid;background:#000;cursor:pointer}
+  .vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+  .vid .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7));pointer-events:none}
+  .vid .play{position:absolute;left:24px;bottom:22px;display:flex;align-items:center;gap:12px;z-index:2}
+  .vid .play i{width:58px;height:58px;border-radius:50%;background:var(--imp);display:grid;place-items:center;box-shadow:0 6px 24px rgba(200,16,46,.45);transition:transform .2s}
+  .vid:hover .play i{transform:scale(1.07)}
+  .vid .play i:after{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+  .vid .play b{font:600 16px/1.2 var(--body)}.vid .play small{display:block;color:var(--ink2);font:500 12px/1.3 var(--body)}
+  .vid.on .play,.vid.on .shade,.vid.on img{display:none}
+
+  .intro{grid-area:intro;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tags span{font:500 11px/1 var(--body);color:var(--ink2);border:1px solid var(--line);border-radius:var(--pill);padding:6px 9px;background:rgba(255,255,255,.03)}
+  .tags span:first-child{color:#fff;background:var(--imp);border-color:var(--imp)}
+  .intro h2{font:700 27px/1.02 var(--body);letter-spacing:-.01em}
+  .intro h2 em{font-style:normal;color:var(--gold)}
+  .intro p{color:var(--ink2);font-size:13.5px}
+
+  .proc{grid-area:proc;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .steps div{border-top:2px solid #59595e;padding-top:8px;font-size:12.5px;color:var(--ink2)}
+  .steps div small{display:block;color:var(--ink3);font-size:10.5px;line-height:1.3;margin-top:2px}
+  .steps div.now{border-color:var(--gold);color:var(--ink)}
+  .proc .note{color:var(--ink3);font-size:11px;line-height:1.4}
+
+  .pic{cursor:zoom-in}
+  .pic img{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .5s}
+  .pic:hover img{transform:scale(1.03)}
+  .sheet{grid-area:sheet;background:#f4f4f2}.sheet img{object-fit:contain;padding:10px 18px 46px}
+  .pf{grid-area:pf}.ps{grid-area:ps}.pb{grid-area:pb}
+  .pf,.ps,.pb{background:#fff}.pf img,.ps img,.pb img{object-fit:contain;padding:8px}
+  .tr{grid-area:tr;background:#dbe5df}.tr img{object-fit:contain;opacity:0;transition:opacity .5s}.tr img.on{opacity:1}
+  .tr .dots{position:absolute;right:14px;bottom:15px;display:flex;gap:5px;z-index:2}
+  .tr .dots i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.25)}.tr .dots i.on{background:#1b1b1d}
+  .disc{grid-column:1/-1;text-align:center;color:var(--ink3);font-size:11px;padding:2px 0 4px}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(8,8,10,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
+  .lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+  .lb b{position:absolute;top:16px;right:22px;font:400 28px/1 var(--body);color:#fff}
+
+  @media (max-width:1000px){
+    .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;
+      grid-template-areas:"vid vid" "intro intro" "proc proc" "sheet sheet" "pf ps" "pb tr"}
+    .vid{aspect-ratio:16/9}.sheet{aspect-ratio:2.36/1}.pf,.ps,.pb,.tr{aspect-ratio:1/1}
+    .proc{gap:16px}
+  }
+  @media (max-width:520px){
+    .bento{padding:10px;gap:10px}.intro h2{font-size:23px}
+    .sheet img{padding:4px 6px 30px}.cap{left:10px;bottom:9px;font-size:10px;padding:5px 8px}.cap.ai:after{content:" · AI"}.vid .play i{width:48px;height:48px}.vid .play{left:16px;bottom:14px}
+  }
+</style>
+</head>
+<body>
+<main class="bento">
+  <section class="tile vid" id="vid" role="button" tabindex="0" aria-label="Play the Madden Strikes Back promo">
+    <img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/promo_poster.webp" alt="Madden Strikes Back promo: an Imperial trooper team lined up in a stadium">
+    <div class="shade"></div>
+    <div class="play"><i></i><div><b>Watch the promo</b><small>Game concept trailer</small></div></div>
+  </section>
+
+  <section class="tile intro">
+    <div class="tags"><span>Game concept</span><span>In development</span></div>
+    <h2>Madden <em>Strikes Back</em></h2>
+    <p>The football player above is the first character exploration for a game I'm building: Madden 16-style football in an Empire Strikes Back-inspired world, with Imperial troopers in modular armour pads.</p>
+  </section>
+
+  <section class="tile proc">
+    <div class="lbl">Pipeline</div>
+    <div class="steps">
+      <div>Concept<small>Firefly sheets</small></div>
+      <div>Athlete<small>Blender</small></div>
+      <div>Gear<small>Armour pads</small></div>
+      <div class="now">Promo<small>AE + Premiere</small></div>
+    </div>
+    <p class="note">Concept sheets are AI-assisted (Adobe Firefly) and used as reference for the 3D build.</p>
+  </section>
+
+  <figure class="tile pic sheet" data-full="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/sheet.webp"><img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/sheet.webp" alt="Tactical modular exoskeleton torso turnaround sheet" loading="lazy"><figcaption class="cap ai">Armour pads · turnaround sheet</figcaption></figure>
+  <figure class="tile pic pf" data-full="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/pads_front.webp"><img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/pads_front.webp" alt="Armour pads, front" loading="lazy"><figcaption class="cap ai">Pads · front</figcaption></figure>
+  <figure class="tile pic ps" data-full="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/pads_side.webp"><img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/pads_side.webp" alt="Armour pads, side" loading="lazy"><figcaption class="cap ai">Pads · side</figcaption></figure>
+  <figure class="tile pic pb" data-full="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/pads_back.webp"><img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/pads_back.webp" alt="Armour pads, back" loading="lazy"><figcaption class="cap ai">Pads · back</figcaption></figure>
+  <figure class="tile pic tr" id="tr">
+    <img class="on" src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/trooper_front.webp" alt="Trooper athlete, front" loading="lazy">
+    <img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/trooper_lf.webp" alt="Trooper athlete, left" loading="lazy">
+    <img src="https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/msb/v1/trooper_rt.webp" alt="Trooper athlete, right" loading="lazy">
+    <figcaption class="cap" id="trcap">Trooper athlete · front</figcaption>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </figure>
+  <p class="disc">Personal fan concept. Not affiliated with or endorsed by EA, the NFL or Lucasfilm.</p>
+</main>
+<div class="lb" id="lb"><b>&times;</b><img alt=""></div>
+<script>
+(()=>{
+const VID='2CqAQywdO9c';
+const v=document.getElementById('vid');
+const play=()=>{if(v.classList.contains('on')) return; const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+VID+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title='Madden Strikes Back promo';
+  v.appendChild(f); v.classList.add('on'); v.style.cursor='default';};
+v.addEventListener('click',play); v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}});
+// trooper turnaround
+const tr=document.getElementById('tr'), ims=[...tr.querySelectorAll('img')], dots=[...tr.querySelectorAll('.dots i')], cap=document.getElementById('trcap');
+const names=['front','left','right']; let k=0, hold=false;
+const show=i=>{k=i; ims.forEach((m,j)=>m.classList.toggle('on',j===i)); dots.forEach((d,j)=>d.classList.toggle('on',j===i)); cap.textContent='Trooper athlete · '+names[i];};
+setInterval(()=>{if(!hold) show((k+1)%3);},1800);
+tr.addEventListener('mouseenter',()=>hold=true); tr.addEventListener('mouseleave',()=>hold=false);
+tr.dataset.full='';
+// lightbox
+const lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+document.querySelectorAll('.pic').forEach(p=>p.addEventListener('click',()=>{
+  const src=p.id==='tr'?ims[k].src:p.dataset.full; lbi.src=src; lbi.alt=p.querySelector('img').alt; lb.classList.add('on');}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape') lb.classList.remove('on');});
+})();
+</script>
+</body>
+</html>
