@@ -250,7 +250,7 @@ const CONFIG = {
   title: 'Marlon Pacheco',
   subtitle: 'Real-time · Clay',
   mode: 'showcase',          // 'studio' = all tools (testing)  |  'showcase' = viewer only (Wix visitors)
-  glbUrl: 'https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/Fighter_Char_V10_Game_Export.glb',   // public URL of your .glb (Wix Media, GitHub Pages, etc.). Empty = placeholder bust
+  glbUrl: 'https://marlonsworld.github.io/Bare-Knuckle-Model/Fighter_Char_V10_Game_Export.glb',   // public URL of your .glb (Wix Media, GitHub Pages, etc.). Empty = placeholder bust
   normalMapUrl: '',        // optional: normal map applied to every material (uses the model's UVs)
   startMode: 'clay',       // 'clay' | 'pbr' | 'normals'
   clayColor: '#a9a6a1',
@@ -272,7 +272,7 @@ const CONFIG = {
   keyColor: '#ffffff',
   placeholder: 'bust'
 };
-Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/Fighter_Char_V10_Game_Export.glb", "subtitle": "Real-time \u00b7 Clay"});
+Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://marlonsworld.github.io/Bare-Knuckle-Model/Fighter_Char_V10_Game_Export.glb", "subtitle": "Real-time \u00b7 Clay"});
 /* URL overrides: ?glb=URL&normal=URL&mode=showcase&clay=%23aaaaaa&bg=%23333333&spin=0 */
 const P = new URLSearchParams(location.search);
 if (P.get('glb')) CONFIG.glbUrl = P.get('glb');

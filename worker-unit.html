@@ -297,7 +297,7 @@ const CONFIG = {
   title: 'Marlon Pacheco',
   subtitle: 'Real-time · Clay',
   mode: 'showcase',          // 'studio' = all tools (testing)  |  'showcase' = viewer only (Wix visitors)
-  glbUrl: 'https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/Fighter_Char_V10_Game_Export.glb',   // public URL of your .glb (Wix Media, GitHub Pages, etc.). Empty = placeholder bust
+  glbUrl: 'https://marlonsworld.github.io/Bare-Knuckle-Model/Fighter_Char_V10_Game_Export.glb',   // public URL of your .glb (Wix Media, GitHub Pages, etc.). Empty = placeholder bust
   normalMapUrl: '',        // optional: normal map applied to every material (uses the model's UVs)
   startMode: 'clay',       // 'clay' | 'pbr' | 'normals'
   clayColor: '#a9a6a1',
@@ -319,7 +319,7 @@ const CONFIG = {
   keyColor: '#ffffff',
   placeholder: 'bust'
 };
-Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/ror2/Worker_Unit_web_v2.glb", "subtitle": "Worker Unit \u00b7 Real-time", "startMode": "pbr", "tuneLights": true, "lockLighting": true, "keyIntensity": 4.15, "fillIntensity": 2.55, "rimIntensity": 2.6, "glow": 2.4, "lightRotation": 115, "lightHeight": 5, "sheen": 0.6, "normalStrength": 3.0, "clayColor": "#8b959e", "background": "#1b1b1c", "rimColor": "#c9f03c", "keyColor": "#fbffee", "gridFloor": true, "placeholder": "robot", "roughness": 0.37, "envIntensity": 0.84, "exposure": 0.26});
+Object.assign(CONFIG, {"mode": "showcase", "title": "Marlon Pacheco", "glbUrl": "https://marlonsworld.github.io/Bare-Knuckle-Model/ror2/Worker_Unit_web_v2.glb", "subtitle": "Worker Unit \u00b7 Real-time", "startMode": "pbr", "tuneLights": true, "lockLighting": true, "keyIntensity": 4.15, "fillIntensity": 2.55, "rimIntensity": 2.6, "glow": 2.4, "lightRotation": 115, "lightHeight": 5, "sheen": 0.6, "normalStrength": 3.0, "clayColor": "#8b959e", "background": "#1b1b1c", "rimColor": "#c9f03c", "keyColor": "#fbffee", "gridFloor": true, "placeholder": "robot", "roughness": 0.37, "envIntensity": 0.84, "exposure": 0.26});
 /* URL overrides: ?glb=URL&normal=URL&mode=showcase&clay=%23aaaaaa&bg=%23333333&spin=0 */
 const P = new URLSearchParams(location.search);
 if (P.get('glb')) CONFIG.glbUrl = P.get('glb');

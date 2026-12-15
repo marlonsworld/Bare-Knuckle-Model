@@ -321,7 +321,7 @@ new ResizeObserver(resize).observe(canvas);
 // ---------- load ----------
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 const t0 = performance.now();
-const MODEL = 'https://cdn.jsdelivr.net/gh/marlonsworld/Bare-Knuckle-Model@main/football/FootballPlayer_web_v6_toon.glb', BYTES = 3972668, MB = (BYTES / 1048576).toFixed(1);
+const MODEL = 'https://marlonsworld.github.io/Bare-Knuckle-Model/football/FootballPlayer_web_v6_toon.glb', BYTES = 3972668, MB = (BYTES / 1048576).toFixed(1);
 loader.load(MODEL, (g) => {
   const p = setupPlayer(g.scene, g.animations);
   g.scene.updateMatrixWorld(true);
